@@ -1,7 +1,6 @@
 <?xml version="1.0"?>
 
 <launch>
-    <arg name="use_zero_noise_model" default="true"/>
     <group ns="uav1">
         <arg name="fcu_url" default="udp://:14540@localhost:14580"/>
         <include file="$(find quad_manipulator_gazebo)/launch/internal/bringup.launch" >
@@ -13,7 +12,6 @@
             <arg name="fcu_url" value="$(arg fcu_url)"/>
             <arg name="mavlink_udp_port" value="14560"/>
             <arg name="mavlink_tcp_port" value="4560"/>
-            <arg name="use_zero_noise_model" value="$(arg use_zero_noise_model)"/>
         </include>
     </group>
     <group ns="uav2">
@@ -27,7 +25,6 @@
             <arg name="fcu_url" value="$(arg fcu_url)"/>
             <arg name="mavlink_udp_port" value="14561"/>
             <arg name="mavlink_tcp_port" value="4561"/>
-            <arg name="use_zero_noise_model" value="$(arg use_zero_noise_model)"/>
         </include>
     </group>
     <group ns="uav3">
@@ -41,7 +38,6 @@
             <arg name="fcu_url" value="$(arg fcu_url)"/>
             <arg name="mavlink_udp_port" value="14562"/>
             <arg name="mavlink_tcp_port" value="4562"/>
-            <arg name="use_zero_noise_model" value="$(arg use_zero_noise_model)"/>
         </include>
     </group>
     <group ns="uav4">
@@ -55,7 +51,6 @@
             <arg name="fcu_url" value="$(arg fcu_url)"/>
             <arg name="mavlink_udp_port" value="14563"/>
             <arg name="mavlink_tcp_port" value="4563"/>
-            <arg name="use_zero_noise_model" value="$(arg use_zero_noise_model)"/>
         </include>
     </group>
 </launch>

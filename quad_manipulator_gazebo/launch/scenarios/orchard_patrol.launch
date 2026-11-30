@@ -13,7 +13,6 @@
       <arg name="x" value="10.0" />
       <arg name="y" value="0.0" />
       <arg name="yaw" value="3.14" />
-      <arg name="use_zero_noise_model" value="true"/>
     </include>
     <node name="batch_test_reco_orchard" pkg="quad_manipulator_control" type="batch_test_reco_orchard"/>
   </group>
