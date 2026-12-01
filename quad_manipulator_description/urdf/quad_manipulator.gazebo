@@ -369,6 +369,10 @@
         <gpsZNoiseDensity>4.0e-4</gpsZNoiseDensity>
         <gpsVXYNoiseDensity>0.2</gpsVXYNoiseDensity>
         <gpsVZNoiseDensity>0.4</gpsVZNoiseDensity>
+        <!-- Horizontal position accuracy that the GPS reports (1-sigma), in meters. This does not change its noise.
+             The simulated position is accurate to under 1 cm, like an RTK GPS. With the default of 1 m, PX4 barely uses
+             it and drifts by several cm. PX4 uses the larger of this and EKF2_GPS_P_NOISE, so keep them equal. -->
+        <gpsXYAccuracy>0.05</gpsXYAccuracy>
       </plugin>
     </sensor>
   </gazebo>
