@@ -411,7 +411,8 @@
         <depthImageCameraInfoTopicName>depth/camera_info</depthImageCameraInfoTopicName>
         <pointCloudTopicName>depth/points</pointCloudTopicName>
         <frameName>kinect_optical_link</frameName>
-        <pointCloudCutoff>0.5</pointCloudCutoff>
+        <!-- The apple is about 11 cm from the camera when it's grabbed. Keep this above the sensor's near clip. -->
+        <pointCloudCutoff>0.05</pointCloudCutoff>
         <pointCloudCutoffMax>3.0</pointCloudCutoffMax>
         <distortionK1>0</distortionK1>
         <distortionK2>0</distortionK2>
