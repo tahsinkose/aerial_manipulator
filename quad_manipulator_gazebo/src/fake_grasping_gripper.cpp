@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <boost/bind.hpp>
+#include <cmath>
 #include <gazebo_msgs/ContactState.h>
 #include <quad_manipulator_gazebo/fake_grasping_gripper.h>
 #include <quad_manipulator_msgs/FakeGraspingEvent.h>
@@ -25,48 +26,16 @@ void addNewForce(
   gripperForceCnt.maxGripperContactCnt = std::max(
       gripperForceCnt.maxGripperContactCnt, ++gripperForceCnt.gripperCounter);
 }
-// Returns the difference in the vectors from a colliding point.
-float vectorDifference(FakeGraspingGripper::CollisionInfo &collidingPointInfo) {
-  // initial distance from link to contact point
-  ignition::math::Vector3d relContactPos =
-      collidingPointInfo.position / collidingPointInfo.sum;
-  // initial distance from link to object
-  ignition::math::Vector3d relObjPos =
-      collidingPointInfo.objectPosition / collidingPointInfo.sum;
 
-  // get current world pose of object
-  ignition::math::Pose3d currObjWorldPose =
-      collidingPointInfo.collidingObject->GetLink()->WorldPose();
-
-  // get world pose of link
-  ignition::math::Pose3d currLinkWorldPose =
-      collidingPointInfo.collidingLink->GetLink()->WorldPose();
-
-  // Get transform for currLinkWorldPose as matrix
-  ignition::math::Matrix4d worldToLink =
-      ignition::math::Matrix4d(currLinkWorldPose.Rot());
-  worldToLink.SetTranslation(currLinkWorldPose.Pos());
-
-  // Get the transform from collision link to contact point
-  ignition::math::Matrix4d linkToContact = ignition::math::Matrix4d::Identity;
-  linkToContact.SetTranslation(relContactPos);
-
-  // the current world position of the contact point right now is:
-  ignition::math::Matrix4d _currContactWorldPose = worldToLink * linkToContact;
-  ignition::math::Vector3d currContactWorldPose =
-      _currContactWorldPose.Translation();
-
-  // the initial contact point location on the link corresponds
-  // to the initial contact point location on the object.
-
-  // initial vector from object center to contact point (relative to link,
-  // because relObjPos and relContactPos are from center of link)
-  ignition::math::Vector3d oldObjDist = relContactPos - relObjPos;
-
-  ignition::math::Vector3d newObjDist =
-      currContactWorldPose - currObjWorldPose.Pos();
-  return fabs(oldObjDist.Length() - newObjDist.Length());
-}
+// Finger travel [rad, all fingers summed] that counts as closing or opening.
+// Well above the joint jitter seen while the fingers touch an object.
+constexpr double kApertureMargin = 0.1;
+// Smallest aperture change [rad] that counts as still closing.
+constexpr double kClosingProgress = 1e-3;
+// The gripper stops counting as closing after this long without progress [s].
+constexpr double kClosingTimeout = 0.5;
+// A longer gap than this [s] between grips starts a new candidate.
+constexpr double kMaxGripGap = 0.1;
 } // namespace
 namespace gazebo {
 FakeGraspingGripper::FakeGraspingGripper() {}
@@ -116,6 +85,8 @@ bool FakeGraspingGripper::graspObject(const std::string &attachedLinkName) {
   }
   obj->GetLink()->SetKinematic(false);
   this->attachedLink = attachedLinkName;
+  this->attachPose = diff;
+  this->attachAperture = this->aperture();
   return true;
 }
 
@@ -212,13 +183,66 @@ void FakeGraspingGripper::updateGripper() {
     }
   }
 
-  // Handle Attachment
-  std::set<std::string> grippedObjects;
-  for (auto &ocIt : objectContactInfo) {
-    this->handleAttachment(ocIt.first, ocIt.second, contPoints, grippedObjects);
+  this->updateClosing();
+  // Only attach while closing, so touching an object with an open gripper
+  // doesn't take it.
+  if (!this->closing) {
+    this->gripCandidates.clear();
+  } else {
+    for (auto &ocIt : objectContactInfo) {
+      this->handleAttachment(ocIt.first, ocIt.second);
+    }
   }
-  // Handle detachment
-  this->handleDetachment(grippedObjects);
+  this->handleDetachment();
+}
+
+double FakeGraspingGripper::aperture() const {
+  double sum = 0.0;
+  for (const auto &joint : this->fingerJoints) {
+    sum += std::abs(joint->Position(0));
+  }
+  return sum;
+}
+
+void FakeGraspingGripper::updateClosing() {
+  const double current = this->aperture();
+  const common::Time now = this->model->GetWorld()->SimTime();
+  if (!this->apertureInitialized) {
+    this->apertureInitialized = true;
+    this->maxAperture = current;
+  }
+  if (!this->closing) {
+    this->maxAperture = std::max(this->maxAperture, current);
+    if (current < this->maxAperture - kApertureMargin) {
+      this->closing = true;
+      this->minAperture = current;
+      this->lastClosingProgress = now;
+    }
+    return;
+  }
+  if (current < this->minAperture - kClosingProgress) {
+    this->minAperture = current;
+    this->lastClosingProgress = now;
+  }
+  if (current > this->minAperture + kApertureMargin ||
+      (now - this->lastClosingProgress).Double() > kClosingTimeout) {
+    this->closing = false;
+    this->maxAperture = current;
+  }
+}
+
+bool FakeGraspingGripper::gripSustained(const std::string &objName) {
+  const common::Time now = this->model->GetWorld()->SimTime();
+  GripCandidate &candidate = this->gripCandidates[objName];
+  if (candidate.updates == 0 ||
+      (now - candidate.last).Double() > kMaxGripGap) {
+    candidate.updates = 0;
+    candidate.first = now;
+  }
+  ++candidate.updates;
+  candidate.last = now;
+  return candidate.updates >= this->gripCountThreshold &&
+         (now - candidate.first).Double() >= this->minGripDuration;
 }
 
 void FakeGraspingGripper::processCollision(
@@ -341,147 +365,74 @@ void FakeGraspingGripper::publishGraspingEvent(
 }
 
 void FakeGraspingGripper::handleAttachment(
-    const std::string &objName, const GripperObjectForceCounter &objContInfo,
-    const std::map<std::string, std::map<std::string, CollisionInfo>>
-        &contPoints,
-    std::set<std::string> &grippedObjects) {
-  float minAngleDiff = this->forcesAngleTolerance;
-  if (!this->checkGrip(objContInfo.appliedForces, minAngleDiff,
+    const std::string &objName, const GripperObjectForceCounter &objContInfo) {
+  if (!this->checkGrip(objContInfo.appliedForces, this->forcesAngleTolerance,
                        this->minForceRatio)) {
     return;
   }
-
-  // add to "gripped objects"
-  grippedObjects.insert(objName);
-
-  int &counts = this->gripCounts[objName];
-  if (counts < this->maxGripCount) {
-    ++counts;
-  }
-  ROS_DEBUG_STREAM("Number of grip counts = " << counts << " threshold = "
-                                              << this->gripCountThreshold);
-  // only need to attach object if the grip count threshold is exceeded
-  if (counts < this->gripCountThreshold) {
+  if (!this->graspedObject().empty()) {
+    if (!this->isGraspedObject(objName)) {
+      ROS_WARN_THROTTLE(
+          5,
+          "Fake grasping gripper: Object %s already attached to gripper "
+          "%s, can't grasp %s",
+          this->graspedObject().c_str(), this->gripperName.c_str(),
+          objName.c_str());
+    }
     return;
   }
-  // Attach the object to the gripper
-  if (!this->graspedObject().empty()) {
-    ROS_WARN_THROTTLE(
-        5,
-        "Fake grasping gripper: Object %s already attached to gripper "
-        "%s, can't grasp %s",
-        this->graspedObject().c_str(), this->gripperName.c_str(),
-        objName.c_str());
+  if (!this->gripSustained(objName)) {
     return;
   }
 
   ROS_INFO("Fake grasping gripper: Attaching %s to gripper %s", objName.c_str(),
            this->gripperName.c_str());
-  if (!contPoints.count(objName)) {
-    ROS_INFO("Fake grasping gripper: %s not present in contPoints, skipping.",
-             objName.c_str());
-    return;
-  }
-  // Store the array of contact poses which played part in the grip, sorted by
-  // colliding link.
-  const std::map<std::string, CollisionInfo> &contPointsTmp =
-      contPoints.at(objName);
-  std::map<std::string, CollisionInfo> &attGripConts =
-      this->attachGripContacts[objName];
-  attGripConts.clear();
-  std::map<std::string, CollisionInfo>::const_iterator contPointsIt;
-  for (contPointsIt = contPointsTmp.begin();
-       contPointsIt != contPointsTmp.end(); ++contPointsIt) {
-    const std::string &collidingLink = contPointsIt->first;
-    const CollisionInfo &collidingPoint = contPointsIt->second;
-    attGripConts[collidingLink] = collidingPoint;
-  }
-
   if (!this->graspObject(objName)) {
     ROS_WARN("Fake grasping gripper: Could not attach object %s to gripper %s",
              objName.c_str(), this->gripperName.c_str());
     return;
-  } else {
-    ROS_DEBUG("Fake grasping gripper: %s is attached on %s.", objName.c_str(),
-              this->gripperName.c_str());
-    // Publish grasping event.
-    this->publishGraspingEvent(
-        this->gripperName, objName,
-        quad_manipulator_msgs::FakeGraspingEvent::GRASPING);
-    return;
   }
+  this->gripCandidates.clear();
+  this->publishGraspingEvent(
+      this->gripperName, objName,
+      quad_manipulator_msgs::FakeGraspingEvent::GRASPING);
 }
 
-void FakeGraspingGripper::handleDetachment(
-    std::set<std::string> &grippedObjects) {
-  std::string attachedObject = this->graspedObject();
+void FakeGraspingGripper::handleDetachment() {
+  const std::string objName = this->graspedObject();
+  if (objName.empty()) {
+    return;
+  }
+  physics::CollisionPtr obj = boost::dynamic_pointer_cast<physics::Collision>(
+      this->model->GetWorld()->EntityByName(objName));
+  if (!obj) {
+    ROS_WARN_THROTTLE(
+        5, "Fake grasping gripper: Attached object %s not found in the world",
+        objName.c_str());
+    return;
+  }
 
-  // For all objects that are not currently gripped, decrease grip counter, and
-  // possibly release object.
-  std::map<std::string, int>::iterator gripCntIt;
-  for (gripCntIt = this->gripCounts.begin();
-       gripCntIt != this->gripCounts.end(); ++gripCntIt) {
+  // Compare with the pose saved at attach. The object is only joined to the
+  // palm, so the other fingers can move without it having slipped.
+  const ignition::math::Pose3d pose =
+      obj->GetLink()->WorldPose() - this->palmLink->WorldPose();
+  const double slip = pose.Pos().Distance(this->attachPose.Pos());
+  // The fingers can close further after attaching, and collisions come back on
+  // at release. Wait until they're wider than at attach, so they don't overlap
+  // the object and push it away.
+  const bool opened = this->aperture() > this->attachAperture + kApertureMargin;
+  if (!opened && slip <= this->releaseTolerance) {
+    return;
+  }
 
-    const std::string &objName = gripCntIt->first;
-
-    if (grippedObjects.find(objName) != grippedObjects.end()) {
-      // Object just gripped, no need to consider it for detachment.
-      continue;
-    }
-
-    // Object does not satisfy "gripped" criteria, so potentially has to be
-    // released.
-    if (gripCntIt->second > 0)
-      --(gripCntIt->second);
-
-    bool isAttached = attachedObject == objName;
-
-    if (!isAttached || (gripCntIt->second > this->gripCountThreshold))
-      continue;
-
-    // Object should potentially be detached now.
-    std::map<std::string, std::map<std::string, CollisionInfo>>::iterator
-        initCollIt = this->attachGripContacts.find(objName);
-    if (initCollIt == this->attachGripContacts.end()) {
-      ROS_WARN("Fake grasping gripper: implementation error.Could not find "
-               "attachGripContacts for  %s",
-               objName.c_str());
-      continue;
-    }
-
-    std::map<std::string, CollisionInfo> &initColls = initCollIt->second;
-    bool shouldRelease = false;
-
-    std::map<std::string, CollisionInfo>::iterator pointIt;
-    for (pointIt = initColls.begin(); pointIt != initColls.end(); ++pointIt) {
-      CollisionInfo &cpInfo = pointIt->second;
-
-      float diff = vectorDifference(cpInfo);
-      ROS_DEBUG("Fake grasping gripper: "
-                "Difference between old/new object distance is: %lf, release "
-                "tolerance: %lf",
-                diff, releaseTolerance);
-
-      if (diff > releaseTolerance) {
-        shouldRelease = true;
-        break;
-      }
-    }
-
-    if (shouldRelease) {
-      const std::string &graspingGripperName = this->gripperName;
-      ROS_INFO("Fake grasping gripper: Detaching %s from gripper %s",
-               objName.c_str(), graspingGripperName.c_str());
-      this->releaseObject(objName);
-
-      gripCntIt->second = 0;
-      this->attachGripContacts.erase(initCollIt);
-
-      // Publish detach event
-      this->publishGraspingEvent(
-          graspingGripperName, objName,
-          quad_manipulator_msgs::FakeGraspingEvent::DETACH);
-    }
+  ROS_INFO("Fake grasping gripper: Detaching %s from gripper %s (%s, slip "
+           "%.1f cm)",
+           objName.c_str(), this->gripperName.c_str(),
+           opened ? "gripper opened" : "object slipped", 100.0 * slip);
+  if (this->releaseObject(objName)) {
+    this->publishGraspingEvent(
+        this->gripperName, objName,
+        quad_manipulator_msgs::FakeGraspingEvent::DETACH);
   }
 }
 } // namespace gazebo

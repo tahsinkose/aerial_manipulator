@@ -112,8 +112,8 @@ void RobotCollisions::Load(physics::ModelPtr _parent, sdf::ElementPtr _sdf) {
     bool disableCollisionsOnAttach;
     double forcesAngleTolerance;
     double minForceRatio;
-    double maxGripCount;
-    double gripCountThreshold;
+    int gripCountThreshold;
+    double minGripDuration;
     double releaseTolerance;
     std::string gripperTopic;
 
@@ -145,21 +145,21 @@ void RobotCollisions::Load(physics::ModelPtr _parent, sdf::ElementPtr _sdf) {
     } else
       minForceRatio = _sdf->Get<double>("min_force_ratio");
 
-    if (!_sdf->HasElement("max_grip_count")) {
-      maxGripCount = 10;
-      ROS_WARN_NAMED(kLoggerName,
-                     "Missing <max_grip_count>, using default value: %f",
-                     maxGripCount);
-    } else
-      maxGripCount = _sdf->Get<double>("max_grip_count");
-
     if (!_sdf->HasElement("grip_count_threshold")) {
-      gripCountThreshold = floor(maxGripCount / 2.0);
+      gripCountThreshold = 3;
       ROS_WARN_NAMED(kLoggerName,
-                     "Missing <grip_count_threshold>, using default value: %f",
+                     "Missing <grip_count_threshold>, using default value: %d",
                      gripCountThreshold);
     } else
-      gripCountThreshold = _sdf->Get<double>("grip_count_threshold");
+      gripCountThreshold = _sdf->Get<int>("grip_count_threshold");
+
+    if (!_sdf->HasElement("min_grip_duration")) {
+      minGripDuration = 0.1;
+      ROS_WARN_NAMED(kLoggerName,
+                     "Missing <min_grip_duration>, using default value [s]: %f",
+                     minGripDuration);
+    } else
+      minGripDuration = _sdf->Get<double>("min_grip_duration");
 
     if (!_sdf->HasElement("release_tolerance")) {
       releaseTolerance = 0.005;
@@ -233,13 +233,36 @@ void RobotCollisions::Load(physics::ModelPtr _parent, sdf::ElementPtr _sdf) {
                          finger.c_str());
         }
       }
+      // The joints show whether the gripper is closing or opening.
+      physics::Joint_V fingerJoints;
+      bool fingerJointsFound = gripperElement->HasElement("finger_joint_name");
+      if (fingerJointsFound) {
+        for (sdf::ElementPtr jointElement =
+                 gripperElement->GetElement("finger_joint_name");
+             jointElement != NULL;
+             jointElement =
+                 jointElement->GetNextElement("finger_joint_name")) {
+          physics::JointPtr joint =
+              _parent->GetJoint(jointElement->Get<std::string>());
+          fingerJointsFound = fingerJointsFound && joint;
+          fingerJoints.push_back(joint);
+        }
+      }
+      if (!fingerJointsFound) {
+        ROS_ERROR_NAMED(kLoggerName,
+                        "Missing or unknown <finger_joint_name> for gripper "
+                        "%s, skipping it.",
+                        gripperName.c_str());
+        continue;
+      }
       physics::LinkPtr palmLink = _parent->GetLink(palmLinkName);
       physics::PhysicsEnginePtr physics = _parent->GetWorld()->Physics();
       physics::JointPtr fixedJoint = physics->CreateJoint("revolute");
       FakeGraspingGripper gripper = FakeGraspingGripper(
           _parent, gripperName, fingerCollisionNames, disableCollisionsOnAttach,
-          releaseTolerance, forcesAngleTolerance, minForceRatio, maxGripCount,
-          gripCountThreshold, grasping_pub, fixedJoint, palmLink);
+          releaseTolerance, forcesAngleTolerance, minForceRatio,
+          gripCountThreshold, minGripDuration, grasping_pub, fixedJoint,
+          palmLink, fingerJoints);
       grippers.insert(std::make_pair(gripperName, gripper));
       ROS_INFO_NAMED(kLoggerName, "Successfully initialized gripper %s",
                      gripperName.c_str());

@@ -12,28 +12,32 @@ public:
       physics::ModelPtr &_model, const std::string &_gripperName,
       std::vector<std::string> &_fingerCollisionNames,
       bool _disableCollisionsWhenAttached, double _releaseTolerance,
-      double _forcesAngleTolerance, double _minForceRatio, double _maxGripCount,
-      double _gripCountThreshold, ros::Publisher _grasping_publisher,
-      physics::JointPtr _fixedJoint, physics::LinkPtr _palmLink)
+      double _forcesAngleTolerance, double _minForceRatio,
+      int _gripCountThreshold, double _minGripDuration,
+      ros::Publisher _grasping_publisher, physics::JointPtr _fixedJoint,
+      physics::LinkPtr _palmLink, const physics::Joint_V &_fingerJoints)
       : model(_model), gripperName(_gripperName),
-        fingerCollisionNames(_fingerCollisionNames), fixedJoint(_fixedJoint),
+        fingerCollisionNames(_fingerCollisionNames),
+        fingerJoints(_fingerJoints), fixedJoint(_fixedJoint),
         palmLink(_palmLink),
         disableCollisionsOnAttach(_disableCollisionsWhenAttached),
         releaseTolerance(_releaseTolerance),
         forcesAngleTolerance(_forcesAngleTolerance),
-        minForceRatio(_minForceRatio), maxGripCount(_maxGripCount),
-        gripCountThreshold(_gripCountThreshold),
+        minForceRatio(_minForceRatio), gripCountThreshold(_gripCountThreshold),
+        minGripDuration(_minGripDuration),
         fakeGraspingPublisher(_grasping_publisher) {}
 
   FakeGraspingGripper(const FakeGraspingGripper &fg)
       : model(fg.model), gripperName(fg.gripperName),
         fingerCollisionNames(fg.fingerCollisionNames),
-        fixedJoint(fg.fixedJoint), palmLink(fg.palmLink),
+        fingerJoints(fg.fingerJoints), fixedJoint(fg.fixedJoint),
+        palmLink(fg.palmLink),
         disableCollisionsOnAttach(fg.disableCollisionsOnAttach),
         releaseTolerance(fg.releaseTolerance),
         forcesAngleTolerance(fg.forcesAngleTolerance),
-        minForceRatio(fg.minForceRatio), maxGripCount(fg.maxGripCount),
+        minForceRatio(fg.minForceRatio),
         gripCountThreshold(fg.gripCountThreshold),
+        minGripDuration(fg.minGripDuration),
         fakeGraspingPublisher(fg.fakeGraspingPublisher) {}
 
   virtual ~FakeGraspingGripper();
@@ -94,16 +98,21 @@ public:
   };
 
 private:
-  // Checks and attachs the links based on the forces and times the check
-  // succeeded
-  void handleAttachment(
-      const std::string &objName, const GripperObjectForceCounter &objContInfo,
-      const std::map<std::string, std::map<std::string, CollisionInfo>>
-          &contPoints,
-      std::set<std::string> &grippedObjects);
+  // Attaches the object if it has been gripped for long enough while closing.
+  void handleAttachment(const std::string &objName,
+                        const GripperObjectForceCounter &objContInfo);
 
-  // Checks and detaches the link based
-  void handleDetachment(std::set<std::string> &grippedObjects);
+  // Releases the object if it slipped from the palm or the gripper opened.
+  void handleDetachment();
+
+  // Returns how far the fingers are open: the sum of absolute joint angles.
+  double aperture() const;
+
+  // Updates whether the gripper is closing, from the measured finger joints.
+  void updateClosing();
+
+  // Returns true if the object has been gripped long enough to attach it.
+  bool gripSustained(const std::string &objName);
 
   // Creates a joint between the grasped object and configured palm.
   bool graspObject(const std::string &attachedLinkName);
@@ -124,10 +133,9 @@ private:
    * "gripped" if two contact forces form a minimum angle greater then
    * minAngleDiff and if their norms minimum ratio is at least lengthRatio.
    * checkGrip is executed on every update iteration (OnUpdate). Each time
-   * checkGrip returns true the object and gripper specific "gripped" counter is
-   * raised. Each time checkGrip returns false this counter is lowered. If this
-   * counter exceeds the threshold gripCountThreshold the
-   * object is attached to the gripper. */
+   * checkGrip returns true while the gripper is closing, the object's grip
+   * candidate is updated. Once it has enough updates (gripCountThreshold) over
+   * enough time (minGripDuration), the object is attached to the gripper. */
   bool checkGrip(const std::vector<ignition::math::Vector3d> &forces,
                  float minAngleDiff, float lengthRatio);
 
@@ -142,6 +150,9 @@ private:
 
   // Names of the gripper links collisions.
   std::vector<std::string> fingerCollisionNames;
+
+  // Joints that open and close the fingers. Zero is fully closed.
+  physics::Joint_V fingerJoints;
 
   // Joint pointer for the fake grasping joint.
   physics::JointPtr fixedJoint;
@@ -166,28 +177,37 @@ private:
   // Grasped link.
   std::string attachedLink;
 
-  // Set of gripped objects.
-  std::set<std::string> grippedObjects;
-
   // Colliding points mapped by gripper and object.
   std::map<std::string, std::map<std::string, CollisionInfo>> contacts;
 
-  // Object name, colliding finger collision info map.
-  std::map<std::string, std::map<std::string, CollisionInfo>>
-      attachGripContacts;
+  // An object that is being gripped, but isn't attached yet.
+  struct GripCandidate {
+    int updates = 0;
+    common::Time first, last;
+  };
+  std::map<std::string, GripCandidate> gripCandidates;
 
-  // Success grip counter.
-  std::map<std::string, int> gripCounts;
+  // Pose of the object relative to the palm, and finger aperture, at attach.
+  ignition::math::Pose3d attachPose;
+  double attachAperture = 0.0;
+
+  // Closing state: the widest aperture since the last close, and the narrowest
+  // one and the time it was reached during this close.
+  bool apertureInitialized = false;
+  bool closing = false;
+  double maxAperture = 0.0;
+  double minAperture = 0.0;
+  common::Time lastClosingProgress;
 
   // mutex protects contacts
   std::mutex mutexContacts;
 
-  // Maximum number of gripCounts to consider.
-  int maxGripCount;
-
-  // Gripping counter threshold, when its exceeded we grasp the object, if less
-  // than it we start to detach the object.
+  // Number of updates with a grip needed to attach the object.
   int gripCountThreshold;
+
+  // How long [s, simulation time] the grip must last to attach the object.
+  // Updates aren't evenly spaced, so counting them isn't enough.
+  double minGripDuration;
 
   ros::Publisher fakeGraspingPublisher;
 };
