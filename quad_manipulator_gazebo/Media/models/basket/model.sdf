@@ -1,0 +1,116 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <!-- An open basket that disposed apples fall into. Its origin is at the bottom center. The rim is low, since the
+       gripper releases the apples close to the ground. It isn't red, yellow or brown, so that apple_tracker.py doesn't
+       mistake it for an apple. -->
+  <model name="basket">
+    <static>true</static>
+    <link name="link">
+      <collision name="floor">
+        <pose>0 0 0.005 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.43 0.43 0.01</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="floor">
+        <pose>0 0 0.005 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.43 0.43 0.01</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.1 0.25 0.6 1</ambient>
+          <diffuse>0.1 0.25 0.6 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <collision name="wall_front">
+        <pose>0.2075 0 0.04 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.015 0.43 0.08</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="wall_front">
+        <pose>0.2075 0 0.04 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.015 0.43 0.08</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.1 0.25 0.6 1</ambient>
+          <diffuse>0.1 0.25 0.6 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <collision name="wall_back">
+        <pose>-0.2075 0 0.04 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.015 0.43 0.08</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="wall_back">
+        <pose>-0.2075 0 0.04 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.015 0.43 0.08</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.1 0.25 0.6 1</ambient>
+          <diffuse>0.1 0.25 0.6 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <collision name="wall_left">
+        <pose>0 0.2075 0.04 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.4 0.015 0.08</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="wall_left">
+        <pose>0 0.2075 0.04 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.4 0.015 0.08</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.1 0.25 0.6 1</ambient>
+          <diffuse>0.1 0.25 0.6 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <collision name="wall_right">
+        <pose>0 -0.2075 0.04 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.4 0.015 0.08</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="wall_right">
+        <pose>0 -0.2075 0.04 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.4 0.015 0.08</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.1 0.25 0.6 1</ambient>
+          <diffuse>0.1 0.25 0.6 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>
