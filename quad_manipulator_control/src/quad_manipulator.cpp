@@ -72,7 +72,6 @@ QuadManipulator::QuadManipulator() {
   reco_results_client_ = nh_.serviceClient<quad_manipulator_msgs::RecoStats>("/reco_results");
   arm_control_pub_ = nh_.advertise<trajectory_msgs::JointTrajectory>("arm_controller/command", 10);
   hand_control_pub_ = nh_.advertise<trajectory_msgs::JointTrajectory>("grasp_controller/command", 10);
-  const_pose_pub_ = nh_.advertise<geometry_msgs::PoseStamped>("const_pose", 1);
   tf_buffer_ = std::make_shared<tf2_ros::Buffer>();
   tf_listener_ = std::make_shared<tf2_ros::TransformListener>(*tf_buffer_);
 
@@ -92,6 +91,15 @@ QuadManipulator::QuadManipulator() {
   fk_solver_ = std::make_shared<KDL::ChainFkSolverPos_recursive>(*eef_chain_);
   vel_solver_ = std::make_shared<KDL::ChainIkSolverVel_pinv>(*eef_chain_);
   ik_solver_ = std::make_shared<KDL::ChainIkSolverPos_NR>(*eef_chain_, *fk_solver_, *vel_solver_, 1000, 1e-6);
+  // Start this last: the constructor can throw above, and a running thread must be joined.
+  hold_thread_ = std::thread(&QuadManipulator::stream_hold_setpoint, this);
+}
+
+QuadManipulator::~QuadManipulator() {
+  stop_hold_thread_ = true;
+  if (hold_thread_.joinable()) {
+    hold_thread_.join();
+  }
 }
 
 void QuadManipulator::state_cb(const mavros_msgs::State::ConstPtr &msg) {
@@ -188,6 +196,7 @@ bool QuadManipulator::land(const double altitude) {
                                               : mavros_msgs::ExtendedState::LANDED_STATE_IN_AIR;
   bool success = landing_client_.call(srv_land) && srv_land.response.success;
   if (success) {
+    unhold_still();
     ros::Rate rate(10.0);
     while (ros::ok() && !is_landed(goal_status)) {
       rate.sleep();
@@ -219,6 +228,8 @@ bool QuadManipulator::move_base(const geometry_msgs::PoseStamped &target_pose, d
   }
   ros::Time start_time = ros::Time::now();
   ros::Time settle_end_time = start_time + ros::Duration(settling_duration);
+  // This move takes over from any pose being held.
+  unhold_still();
   do {
     local_pos_pub_.publish(*map_T_target);
 
@@ -238,6 +249,9 @@ bool QuadManipulator::move_base(const geometry_msgs::PoseStamped &target_pose, d
 
 bool QuadManipulator::wait_for_mode(const std::string &mode, uint8_t base_mode, const ros::Duration &timeout) {
   if (current_state_.mode == mode) {
+    if (mode != kOffboardMode) {
+      unhold_still();
+    }
     ROS_INFO("Robot is already in %s mode", mode.c_str());
     return true;
   }
@@ -263,10 +277,16 @@ bool QuadManipulator::wait_for_mode(const std::string &mode, uint8_t base_mode, 
     set_mode_client_.call(set_mode);
     ros::spinOnce();
     rate.sleep();
-    geometry_msgs::PoseStamped dummy;
-    local_pos_pub_.publish(dummy);
+    // Do not mix the dummy setpoint with a pose being held.
+    if (!is_holding()) {
+      geometry_msgs::PoseStamped dummy;
+      local_pos_pub_.publish(dummy);
+    }
   }
   const bool result = current_state_.mode == mode;
+  if (result && mode != kOffboardMode) {
+    unhold_still();
+  }
   ROS_INFO("Finishing %s in %s mode ", (result ? "successfully" : "unsuccessfully"), current_state_.mode.c_str());
   return result;
 }
@@ -581,8 +601,11 @@ bool QuadManipulator::move_eef(const geometry_msgs::PoseStamped &eef_pose) {
 }
 
 bool QuadManipulator::pick(const geometry_msgs::PoseStamped &base_pose, const geometry_msgs::PoseStamped &eef_pose) {
-  // Hold robot still before computing IK.
-  hold_still(base_pose);
+  // Hold robot still before computing IK. The hold continues after this returns, until the next base move.
+  if (!hold_still(base_pose)) {
+    ROS_ERROR("Failed to hold still in pick action!");
+    return false;
+  }
   enum FailState { GRIPPER_OPEN, ARM_MOVED, NO_FAIL, NO_ACTION_NEEDED };
   FailState failure_state = FailState::NO_FAIL;
   if (!open_gripper()) {
@@ -598,7 +621,6 @@ bool QuadManipulator::pick(const geometry_msgs::PoseStamped &base_pose, const ge
     failure_state = FailState::ARM_MOVED;
     ROS_ERROR("Failed to move arm to 0-state in pick action!");
   }
-  unhold_still();
   switch (failure_state) {
     case FailState::ARM_MOVED: {
       ROS_INFO("Resetting arms.");
@@ -630,8 +652,14 @@ bool QuadManipulator::dispose() {
   reverse_a_bit.pose.position.x = -0.2;
   reverse_a_bit.pose.position.z = 0.3;
   reverse_a_bit.pose.orientation.w = 1.0;
-  if (!move_base(reverse_a_bit, 0.065)) {
+  // Resolve this once, since the target is relative to the moving robot.
+  const auto map_T_reverse = target_in_map(reverse_a_bit);
+  if (!map_T_reverse || !move_base(*map_T_reverse, 0.065)) {
     ROS_ERROR("Failed to go to home as a pre-dispose action!");
+    return false;
+  }
+  if (!hold_still(*map_T_reverse)) {
+    ROS_ERROR("Failed to hold still in dispose action!");
     return false;
   }
   if (!move_manip(kArmDisposeFromAir)) {
@@ -653,7 +681,7 @@ bool QuadManipulator::dispose() {
   return true;
 }
 
-void QuadManipulator::hold_still(std::optional<geometry_msgs::PoseStamped> pose) {
+bool QuadManipulator::hold_still(std::optional<geometry_msgs::PoseStamped> pose) {
   geometry_msgs::PoseStamped msg;
   if (pose) {
     msg = *pose;
@@ -661,13 +689,39 @@ void QuadManipulator::hold_still(std::optional<geometry_msgs::PoseStamped> pose)
     msg.header.frame_id = get_qualified_frame(nh_, kBaseLinkFrame);
     msg.pose.orientation.w = 1.0;
   }
-  const_pose_pub_.publish(msg);
+  const auto map_T_hold = target_in_map(msg);
+  if (!map_T_hold) {
+    return false;
+  }
+  ROS_INFO("Holding pose: %s", ToString(*map_T_hold).c_str());
+  std::lock_guard<std::mutex> lock(hold_mutex_);
+  hold_setpoint_ = map_T_hold;
+  local_pos_pub_.publish(*hold_setpoint_);
+  return true;
 }
 
 void QuadManipulator::unhold_still() {
-  geometry_msgs::PoseStamped msg;
-  msg.header.frame_id = "STOP_CONST_POSE";
-  const_pose_pub_.publish(msg);
+  std::lock_guard<std::mutex> lock(hold_mutex_);
+  hold_setpoint_ = std::nullopt;
+}
+
+bool QuadManipulator::is_holding() {
+  std::lock_guard<std::mutex> lock(hold_mutex_);
+  return hold_setpoint_.has_value();
+}
+
+void QuadManipulator::stream_hold_setpoint() {
+  // Use wall time, so that this thread can still be joined if simulation time stops.
+  ros::WallRate rate(20.0);
+  while (ros::ok() && !stop_hold_thread_) {
+    {
+      std::lock_guard<std::mutex> lock(hold_mutex_);
+      if (hold_setpoint_) {
+        local_pos_pub_.publish(*hold_setpoint_);
+      }
+    }
+    rate.sleep();
+  }
 }
 
 std::optional<Eigen::Affine3d> QuadManipulator::express_in_earth(const geometry_msgs::PoseStamped &pose,

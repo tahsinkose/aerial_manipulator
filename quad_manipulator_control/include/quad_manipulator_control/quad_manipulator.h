@@ -1,6 +1,9 @@
 #pragma once
 #include <stdint.h>
+#include <atomic>
+#include <mutex>
 #include <optional>
+#include <thread>
 
 #include <Eigen/Geometry>
 
@@ -26,6 +29,7 @@ class QuadManipulator {
  static constexpr double kDefaultTakeoffAltitude = 1.5;  // in meters.
  public:
   QuadManipulator();
+  ~QuadManipulator();
 
   /**
    * @brief Waits for connection with PX4 autopilot.
@@ -92,10 +96,11 @@ class QuadManipulator {
 
   /**
    * @brief Initiates pick sequence:
-   *  1. Opens gripper
-   *  2. Moves the manipulator such that the end effector is located at pose.
-   *  3. Closes gripper.
-   *  4. Moves the manipulator to 0-configuration.
+   *  1. Holds @p base_pose.
+   *  2. Opens gripper
+   *  3. Moves the manipulator such that the end effector is located at pose.
+   *  4. Closes gripper.
+   *  5. Moves the manipulator to 0-configuration.
    * @param base_pose Pose of UAV to make it perfectly hover at.
    * @param eef_pose Goal end effector pose.
    * @returns True if all steps succeed, false otherwise.
@@ -158,12 +163,16 @@ class QuadManipulator {
   bool enable_reco();
 
   /**
-   * @brief Holds robot still at @p pose.
+   * @brief Holds robot at @p pose by streaming it as the position setpoint in the background, since PX4 leaves
+   * OFFBOARD mode when setpoints stop. Continues until the next base move, a switch to another flight mode, landing
+   * or unhold_still().
+   * @param pose Pose to hold, defaults to the current pose of the robot.
+   * @returns True if @p pose could be transformed into map frame, false otherwise. Any previous hold is kept on failure.
    */
-  void hold_still(std::optional<geometry_msgs::PoseStamped> pose = std::nullopt);
+  bool hold_still(std::optional<geometry_msgs::PoseStamped> pose = std::nullopt);
 
   /**
-   * @brief Unholds robot.
+   * @brief Stops streaming the hold setpoint.
    */
   void unhold_still();
 
@@ -173,6 +182,16 @@ class QuadManipulator {
   std::optional<Eigen::Affine3d> express_in_earth(const geometry_msgs::PoseStamped& pose, bool should_invert);
 
  private:
+  /**
+   * @brief Streams the hold setpoint, if there is one, until the object is destroyed.
+   */
+  void stream_hold_setpoint();
+
+  /**
+   * @returns True if a hold setpoint is being streamed, false otherwise.
+   */
+  bool is_holding();
+
   /**
    * @brief Receives state information of the robot, e.g. armed, mode.
    * @param msg mavros_msgs::State message representing the robot state.
@@ -305,7 +324,6 @@ class QuadManipulator {
   ros::Publisher local_pos_pub_;
   ros::Publisher arm_control_pub_;
   ros::Publisher hand_control_pub_;
-  ros::Publisher const_pose_pub_;
   std::shared_ptr<tf2_ros::Buffer> tf_buffer_;
   std::shared_ptr<tf2_ros::TransformListener> tf_listener_;
 
@@ -314,4 +332,9 @@ class QuadManipulator {
   std::shared_ptr<KDL::ChainFkSolverPos_recursive> fk_solver_;
   std::shared_ptr<KDL::ChainIkSolverVel_pinv> vel_solver_;
   std::shared_ptr<KDL::ChainIkSolverPos_NR> ik_solver_;
+
+  std::mutex hold_mutex_;  // Guards hold_setpoint_ and publishing it.
+  std::optional<geometry_msgs::PoseStamped> hold_setpoint_;
+  std::atomic<bool> stop_hold_thread_{false};
+  std::thread hold_thread_;
 };
