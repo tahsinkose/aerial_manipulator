@@ -29,6 +29,7 @@
   <exec_depend>robot_state_publisher</exec_depend>
   <exec_depend>rqt_gui</exec_depend>
   <exec_depend>effort_controllers</exec_depend>
+  <test_depend>quad_manipulator_perception</test_depend>
 
   <export>
   </export>
