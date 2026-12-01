@@ -16,7 +16,13 @@
   <depend>quad_manipulator_msgs</depend>
   <build_depend>message_generation</build_depend>
   <exec_depend>gazebo</exec_depend>
+  <exec_depend>gazebo_msgs</exec_depend>
   <exec_depend>gazebo_ros</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>tf</exec_depend>
   <exec_depend>gazebo_ros_control</exec_depend>
   <exec_depend>quad_manipulator_control</exec_depend>
   <exec_depend>quad_manipulator_description</exec_depend>
