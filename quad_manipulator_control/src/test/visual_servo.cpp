@@ -421,7 +421,7 @@ TEST(VisualServoTest, LimitsSetpoint) {
     for (double t = 0.0; t < 60.0; t += kDt) {
       command = servo.update(t, observe(t, apple, yaw), kParams.grab_point);
       EXPECT_LE((command.base_setpoint - previous).norm(),
-                (kParams.max_base_speed + kParams.approach_speed) * kDt + 1e-9);
+                (kParams.max_base_speed + kParams.approach_speed + kParams.max_proportional_speed) * kDt + 1e-9);
       EXPECT_LE((command.arm_target - kParams.grab_point).norm(), kParams.max_arm_correction + 1e-9);
       EXPECT_LE(command.arm_target.x() - kParams.grab_point.x(), kParams.max_arm_forward_correction + 1e-9);
       previous = command.base_setpoint;

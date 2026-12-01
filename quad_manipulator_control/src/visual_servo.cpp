@@ -19,7 +19,8 @@ VisualServo::VisualServo(const ServoParams &params, const Eigen::Vector3d &start
       map_R_level_(Eigen::AngleAxisd(yaw, Eigen::Vector3d::UnitZ()).toRotationMatrix()),
       start_time_(now),
       last_update_(now),
-      command_{ServoState::SEARCHING, start_setpoint, params.grab_point} {}
+      command_{ServoState::SEARCHING, start_setpoint, params.grab_point},
+      integrated_setpoint_(start_setpoint) {}
 
 double VisualServo::forward_travel() const { return (command_.base_setpoint - start_setpoint_).dot(forward()); }
 
@@ -49,15 +50,15 @@ bool VisualServo::accept(const AppleObservation &observation) {
   return true;
 }
 
-void VisualServo::limit_setpoint() {
-  Eigen::Vector3d travel = map_R_level_.transpose() * (command_.base_setpoint - start_setpoint_);
+Eigen::Vector3d VisualServo::limit_setpoint(const Eigen::Vector3d &setpoint) const {
+  Eigen::Vector3d travel = map_R_level_.transpose() * (setpoint - start_setpoint_);
   travel.x() = std::clamp(travel.x(), -params_.max_side_travel, params_.max_forward_travel);
   travel.y() = std::clamp(travel.y(), -params_.max_side_travel, params_.max_side_travel);
   travel.z() = std::clamp(travel.z(), -params_.max_side_travel, params_.max_side_travel);
-  command_.base_setpoint = start_setpoint_ + map_R_level_ * travel;
+  Eigen::Vector3d limited = start_setpoint_ + map_R_level_ * travel;
   // Do not climb if the start is already lower.
-  command_.base_setpoint.z() =
-      std::max(command_.base_setpoint.z(), std::min(params_.min_height, start_setpoint_.z()));
+  limited.z() = std::max(limited.z(), std::min(params_.min_height, start_setpoint_.z()));
+  return limited;
 }
 
 ServoCommand VisualServo::update(double now, const std::optional<AppleObservation> &observation,
@@ -97,10 +98,12 @@ ServoCommand VisualServo::update(double now, const std::optional<AppleObservatio
       const double step = std::min(speed * dt, standoff_);
       standoff_ -= step;
       error.x() += step;
-      command_.base_setpoint += step * forward();
+      integrated_setpoint_ += step * forward();
     }
-    command_.base_setpoint += map_R_level_ * velocity * dt;
-    limit_setpoint();
+    integrated_setpoint_ = limit_setpoint(integrated_setpoint_ + map_R_level_ * velocity * dt);
+    const Eigen::Vector3d offset = limit_norm(params_.base_proportional_gain * error, params_.max_proportional_offset);
+    proportional_offset_ += limit_norm(offset - proportional_offset_, params_.max_proportional_speed * dt);
+    command_.base_setpoint = limit_setpoint(integrated_setpoint_ + map_R_level_ * proportional_offset_);
   }
 
   // Arm: correct what the base has not corrected yet, up to a limit.
