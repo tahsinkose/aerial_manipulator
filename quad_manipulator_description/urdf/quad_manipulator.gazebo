@@ -348,7 +348,8 @@
         <gyroscopeBiasCorrelationTime>1000.0</gyroscopeBiasCorrelationTime>
         <gyroscopeTurnOnBiasSigma>0.0087</gyroscopeTurnOnBiasSigma>
         <accelerometerNoiseDensity>0.004</accelerometerNoiseDensity>
-        <accelerometerRandomWalk>0.006</accelerometerRandomWalk>
+        <!-- PX4 corrects faster drift too late, which gives it a false vertical speed and height errors of several cm. -->
+        <accelerometerRandomWalk>0.0006</accelerometerRandomWalk>
         <accelerometerBiasCorrelationTime>300.0</accelerometerBiasCorrelationTime>
       </plugin>
     </sensor>
