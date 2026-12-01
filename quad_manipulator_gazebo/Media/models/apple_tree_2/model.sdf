@@ -2,7 +2,7 @@
   <model name="apple_tree_2">
     <static>true</static>
     <link name="link">
-      <collision name="branch1">
+      <!--collision name="branch1">
         <geometry>
           <mesh>
             <uri>model://apple_tree_2/meshes/apple_tree.dae</uri>
@@ -11,7 +11,7 @@
             </submesh>
           </mesh>
         </geometry>
-      </collision>
+      </collision-->
       <visual name="branch1">
         <geometry>
           <mesh>
@@ -33,7 +33,7 @@
           </shader>
         </material>
       </visual>
-      <collision name="branch2">
+      <!--collision name="branch2">
         <geometry>
           <mesh>
             <uri>model://apple_tree_2/meshes/apple_tree.dae</uri>
@@ -42,7 +42,7 @@
             </submesh>
           </mesh>
         </geometry>
-      </collision>
+      </collision-->
       <visual name="branch2">
         <geometry>
           <mesh>
@@ -64,7 +64,7 @@
           </shader>
         </material>
       </visual>
-      <collision name="branch3">
+      <!--collision name="branch3">
         <geometry>
           <mesh>
             <uri>model://apple_tree_2/meshes/apple_tree.dae</uri>
@@ -73,7 +73,7 @@
             </submesh>
           </mesh>
         </geometry>
-      </collision>
+      </collision-->
       <visual name="branch3">
         <geometry>
           <mesh>
@@ -95,7 +95,7 @@
           </shader>
         </material>
       </visual>
-      <collision name="branch4">
+      <!--collision name="branch4">
         <geometry>
           <mesh>
             <uri>model://apple_tree_2/meshes/apple_tree.dae</uri>
@@ -104,7 +104,7 @@
             </submesh>
           </mesh>
         </geometry>
-      </collision>
+      </collision-->
       <visual name="branch4">
         <geometry>
           <mesh>
@@ -126,7 +126,7 @@
           </shader>
         </material>
       </visual>
-      <collision name="leaf1">
+      <!--collision name="leaf1">
         <geometry>
           <mesh>
             <uri>model://apple_tree_2/meshes/apple_tree.dae</uri>
@@ -135,7 +135,7 @@
             </submesh>
           </mesh>
         </geometry>
-      </collision>
+      </collision-->
       <visual name="leaf1">
         <geometry>
           <mesh>
@@ -157,7 +157,7 @@
           </shader>
         </material>
       </visual>
-      <collision name="leaf2">
+      <!--collision name="leaf2">
         <geometry>
           <mesh>
             <uri>model://apple_tree_2/meshes/apple_tree.dae</uri>
@@ -166,7 +166,7 @@
             </submesh>
           </mesh>
         </geometry>
-      </collision>
+      </collision-->
       <visual name="leaf2">
         <geometry>
           <mesh>
@@ -188,7 +188,7 @@
           </shader>
         </material>
       </visual>
-      <collision name="leaf3">
+      <!--collision name="leaf3">
         <geometry>
           <mesh>
             <uri>model://apple_tree_2/meshes/apple_tree.dae</uri>
@@ -197,7 +197,7 @@
             </submesh>
           </mesh>
         </geometry>
-      </collision>
+      </collision-->
       <visual name="leaf3">
         <geometry>
           <mesh>
@@ -469,7 +469,7 @@
           </shader>
         </material>
       </visual>
-      <collision name="blossom1">
+      <!--collision name="blossom1">
         <geometry>
           <mesh>
             <uri>model://apple_tree_2/meshes/apple_tree.dae</uri>
@@ -478,7 +478,7 @@
             </submesh>
           </mesh>
         </geometry>
-      </collision>
+      </collision-->
       <visual name="blossom1">
         <geometry>
           <mesh>
@@ -501,7 +501,7 @@
           </shader>
         </material>
       </visual>
-      <collision name="blossom2">
+      <!--collision name="blossom2">
         <geometry>
           <mesh>
             <uri>model://apple_tree_2/meshes/apple_tree.dae</uri>
@@ -510,7 +510,7 @@
             </submesh>
           </mesh>
         </geometry>
-      </collision>
+      </collision-->
       <visual name="blossom2">
         <geometry>
           <mesh>
@@ -533,7 +533,7 @@
           </shader>
         </material>
       </visual>
-      <collision name="blossom3">
+      <!--collision name="blossom3">
         <geometry>
           <mesh>
             <uri>model://apple_tree_2/meshes/apple_tree.dae</uri>
@@ -542,7 +542,7 @@
             </submesh>
           </mesh>
         </geometry>
-      </collision>
+      </collision-->
       <visual name="blossom3">
         <geometry>
           <mesh>
