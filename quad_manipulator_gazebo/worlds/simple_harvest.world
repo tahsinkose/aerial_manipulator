@@ -102,6 +102,11 @@
       <uri>model://apple_tree</uri>
       <pose>7.7 0.033 0.0 0 0 0</pose>
     </include>
+    <!-- Below where the robot disposes the apple -->
+    <include>
+      <uri>model://basket</uri>
+      <pose>8.86 -0.11 -0.239 0 0 0</pose>
+    </include>
     <gui fullscreen='0'>
       <camera name='developer_camera'>
         <pose frame=''>26.4076 0.083329 5.38427 -0 0.448249 3.10046</pose>
