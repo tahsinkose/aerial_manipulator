@@ -23,6 +23,13 @@ struct ServoParams {
   // Base corrections, which are integrated into the position setpoint.
   double base_gain = 0.3;        // in 1/s
   double max_base_speed = 0.03;  // in m/s, without the approach
+  // Moves the setpoint by this share of the error as well, on top of the integrated corrections. The estimated velocity
+  // of PX4 drifts, so it moves the base faster than integrating alone can correct.
+  double base_proportional_gain = 1.0;
+  double max_proportional_offset = 0.06;  // in meters
+  // Limits how fast that offset changes, so that a wrong position from the camera does not move the setpoint at once.
+  // It must be faster than the drift.
+  double max_proportional_speed = 0.08;  // in m/s
   double approach_speed = 0.03;  // in m/s
   // The approach slows down with the remaining distance. PX4 lags behind a moving setpoint and the base correction
   // integrates that lag, so stopping suddenly would make the base go too far.
@@ -118,7 +125,7 @@ class VisualServo {
 
  private:
   bool accept(const AppleObservation &observation);
-  void limit_setpoint();
+  Eigen::Vector3d limit_setpoint(const Eigen::Vector3d &setpoint) const;
 
   const ServoParams params_;
   const Eigen::Vector3d start_setpoint_;
@@ -126,6 +133,8 @@ class VisualServo {
   const double start_time_;
   double last_update_;
   ServoCommand command_;
+  Eigen::Vector3d integrated_setpoint_;  // Without the proportional offset.
+  Eigen::Vector3d proportional_offset_ = Eigen::Vector3d::Zero();  // in the heading of the base
   bool hold_base_ = false;
   bool frozen_ = false;
 
