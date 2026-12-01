@@ -16,6 +16,7 @@ constexpr const char *kOffboardMode = "OFFBOARD";
 constexpr const char *kAutoLoiterMode = "AUTO.LOITER";
 constexpr const char *kStabilizedMode = "STABILIZED";
 constexpr const char *kReturnHomeMode = "AUTO.RTL";
+constexpr double kArmRetryPeriod = 0.5;        // in seconds.
 constexpr double kJointTolerance = 1e-2;       // in rad.
 constexpr double kLinearVelTolerance = 1e-2;   // in meters
 constexpr double kAngularVelTolerance = 3e-2;  // in rad
@@ -299,17 +300,32 @@ bool QuadManipulator::wait_for_armed(bool arm, const ros::Duration &timeout) {
     return true;
   }
 
-  if (arming_client_.call(arming_cmd) && arming_cmd.response.success) {
+  bool accepted = arming_client_.call(arming_cmd) && arming_cmd.response.success;
+  if (accepted) {
     ROS_INFO("Vehicle motor_%s request is sent!", (arm ? "armed" : "disarmed"));
+  } else if (arm) {
+    // PX4 checks a single accelerometer sample when arming, so one noisy sample can reject the request.
+    ROS_WARN("Vehicle motor_armed request was rejected. Retrying..");
   } else {
-    ROS_ERROR("Vehicle motor_%s request could not be sent. Failing..", (arm ? "armed" : "disarmed"));
+    ROS_ERROR("Vehicle motor_disarmed request could not be sent. Failing..");
     return false;
   }
   ros::Rate rate(20.0);
   ros::Time start_time = ros::Time::now();
   ros::Time end_timeout = start_time + timeout;
+  ros::Time next_request_time = start_time + ros::Duration(kArmRetryPeriod);
   ROS_INFO("Waiting for %s status..", (arm ? "armed" : "disarmed"));
   while (ros::ok() && current_state_.armed != arm && ros::Time::now() < end_timeout) {
+    if (!accepted && ros::Time::now() >= next_request_time) {
+      accepted = arming_client_.call(arming_cmd) && arming_cmd.response.success;
+      ROS_INFO("Vehicle motor_armed retry was %s", (accepted ? "accepted" : "rejected"));
+      next_request_time = ros::Time::now() + ros::Duration(kArmRetryPeriod);
+    }
+    // Keep sending setpoints while arming, so that PX4 does not leave OFFBOARD mode.
+    if (arm && !is_holding()) {
+      geometry_msgs::PoseStamped dummy;
+      local_pos_pub_.publish(dummy);
+    }
     ros::spinOnce();
     rate.sleep();
   }
