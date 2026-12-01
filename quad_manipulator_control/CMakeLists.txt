@@ -31,7 +31,7 @@ add_compile_options(
   -Werror
   -pedantic
 )
-add_library(quad_manipulator src/quad_manipulator.cpp src/utils.cpp)
+add_library(quad_manipulator src/quad_manipulator.cpp src/utils.cpp src/visual_servo.cpp)
 target_link_libraries(quad_manipulator ${catkin_LIBRARIES})
 
 add_executable(batch_test_reco_orchard src/batch_test_reco_orchard.cpp)
@@ -44,6 +44,8 @@ target_link_libraries(simple_fly_test quad_manipulator)
 
 if(CATKIN_ENABLE_TESTING)
   find_package(rostest REQUIRED)
+  catkin_add_gtest(test_visual_servo src/test/visual_servo.cpp)
+  target_link_libraries(test_visual_servo quad_manipulator ${catkin_LIBRARIES})
   add_rostest_gtest(test_simple_pick_fly_dispose test/simple_pick_fly_dispose.test
     src/test/simple_pick_fly_dispose.cpp)
   target_link_libraries(test_simple_pick_fly_dispose quad_manipulator ${catkin_LIBRARIES})
