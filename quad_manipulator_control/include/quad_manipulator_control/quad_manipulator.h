@@ -1,12 +1,14 @@
 #pragma once
 #include <stdint.h>
 #include <atomic>
+#include <deque>
 #include <mutex>
 #include <optional>
 #include <thread>
 
 #include <Eigen/Geometry>
 
+#include <geometry_msgs/PointStamped.h>
 #include <geometry_msgs/PoseStamped.h>
 #include <geometry_msgs/TwistStamped.h>
 #include <kdl/chainiksolverpos_nr.hpp>
@@ -24,6 +26,8 @@
 #include <sensor_msgs/JointState.h>
 #include <tf2_ros/buffer.h>
 #include <tf2_ros/transform_listener.h>
+
+#include <quad_manipulator_control/visual_servo.h>
 
 class QuadManipulator {
  static constexpr double kDefaultTakeoffAltitude = 1.5;  // in meters.
@@ -108,6 +112,45 @@ class QuadManipulator {
   bool pick(const geometry_msgs::PoseStamped& base_pose, const geometry_msgs::PoseStamped &eef_pose);
 
   /**
+   * @brief Picks an apple with visual servoing, using positions from apple_tracker.py:
+   *  1. Holds @p standoff_pose and waits for the robot to settle there.
+   *  2. Opens gripper and moves the manipulator to its grab configuration.
+   *  3. Approaches the apple with the base and the manipulator, until the grab point stays close to it.
+   *  4. Closes gripper.
+   *  5. Backs away, also if the approach or closing fails.
+   *  6. Moves the manipulator to 0-configuration, if the robot backed away.
+   * The arm and gripper can move as commanded without holding anything, so this does not check for a grasp.
+   * @param standoff_pose Pose to start from, facing the apple. See get_standoff_pose().
+   * @returns True if all steps succeed, false otherwise. The robot keeps holding its position in both cases.
+   */
+  bool pick_with_camera(const geometry_msgs::PoseStamped &standoff_pose);
+
+  /**
+   * @brief Approaches an apple until the grab point stays close to it. The robot must be holding its position, with
+   * the manipulator in its grab configuration.
+   * @param forward_travel Set to how far the hold setpoint moved forward, also if this fails.
+   * @param close Whether to close the gripper then. The arm follows the apple until the fingers are about to reach it.
+   * @param timeout Timeout in seconds.
+   * @returns True if the grab point is close enough and the gripper closed, if requested. False if the apple is lost
+   * before that, on timeout or if the gripper did not close.
+   */
+  bool approach_apple(double &forward_travel, bool close = false, const ros::Duration &timeout = ros::Duration(120));
+
+  /**
+   * @brief Moves the manipulator to its grab configuration.
+   */
+  bool move_to_grab_configuration();
+
+  /**
+   * @param apple Approximate position of the apple.
+   * @param yaw Yaw to face the apple with, in the same frame.
+   * @param distance How far to stay back from the grab position in meters.
+   * @returns Pose of the base to start pick_with_camera() from.
+   */
+  geometry_msgs::PoseStamped get_standoff_pose(const geometry_msgs::PointStamped &apple, double yaw,
+                                               double distance = 0.45) const;
+
+  /**
    * @brief Initiates dispose sequence:
    *  1. Lowers the base to ground.
    *  2. Moves the manipulator to dispose configuration.
@@ -188,6 +231,62 @@ class QuadManipulator {
    * @returns True if the robot settled, false on timeout or if no pose is being held.
    */
   bool wait_until_settled(const ros::Duration &timeout = ros::Duration(30));
+
+  /**
+   * @brief Moves joints with a single trajectory. Sending it again would restart the move and slow it down.
+   * @param publisher Publisher of the controller for these joints.
+   * @returns True if the joints reach @p desired at most 2 s later than @p duration, false otherwise.
+   */
+  bool move_joints_once(const ros::Publisher &publisher, const std::vector<std::string> &joint_names,
+                        const std::vector<double> &desired, double duration);
+
+  /**
+   * @brief Moves the hold setpoint backward at a steady speed and waits for the robot to follow it.
+   * @param forward Horizontal forward direction of the robot in map frame.
+   * @returns True if the robot moved back by about @p distance according to its estimate, false otherwise.
+   */
+  bool back_away(const Eigen::Vector3d &forward, double distance);
+
+  /**
+   * @returns Horizontal forward direction of the robot in map frame.
+   */
+  Eigen::Vector3d get_forward() const;
+
+  /**
+   * @returns True if the robot is still holding its position. If armed, it must also be in OFFBOARD mode.
+   */
+  bool can_servo();
+
+  /**
+   * @brief Moves the position of the hold setpoint.
+   * @returns False if no pose is being held.
+   */
+  bool set_hold_position(const Eigen::Vector3d &position);
+
+  std::optional<Eigen::Vector3d> get_hold_position();
+
+  /**
+   * @brief Takes the newest apple position that can be converted. Newer ones stay until the pose of the robot arrives.
+   */
+  std::optional<AppleObservation> take_observation();
+
+  /**
+   * @brief Converts an apple position from the camera.
+   * @returns std::nullopt if the pose of the robot is not available yet for the time of the image.
+   */
+  std::optional<AppleObservation> to_observation(const geometry_msgs::PointStamped &apple);
+
+  Eigen::VectorXd get_arm_joints() const;
+
+  /**
+   * @brief Updates @p servo and sends its command to the arm, but not to the base.
+   */
+  ServoCommand servo_step(VisualServo &servo, const ros::Time &previous);
+
+  /**
+   * @brief Closes the gripper. The arm follows the apple until the fingers are about to reach it.
+   */
+  bool close_on_apple(VisualServo &servo);
 
   /**
    * @brief Streams the hold setpoint, if there is one, until the object is destroyed.
@@ -319,6 +418,7 @@ class QuadManipulator {
   ros::Subscriber mav_local_vel_sub_;
   ros::Subscriber joint_states_sub_;
   ros::Subscriber orbit_execution_state_sub_;
+  ros::Subscriber apple_sub_;
 
 
   ros::ServiceClient arming_client_;
@@ -339,6 +439,10 @@ class QuadManipulator {
   std::shared_ptr<KDL::ChainFkSolverPos_recursive> fk_solver_;
   std::shared_ptr<KDL::ChainIkSolverVel_pinv> vel_solver_;
   std::shared_ptr<KDL::ChainIkSolverPos_NR> ik_solver_;
+
+  ServoParams servo_params_;
+  std::unique_ptr<ArmServo> arm_servo_;                // From base_link to the grab point.
+  std::deque<geometry_msgs::PointStamped> apples_;  // Positions from the tracker, newest last.
 
   std::mutex hold_mutex_;  // Guards hold_setpoint_ and publishing it.
   std::optional<geometry_msgs::PoseStamped> hold_setpoint_;

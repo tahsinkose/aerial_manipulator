@@ -40,10 +40,31 @@ const std::vector<double> kArmDisposeFromAir = {0.0, -0.37, -0.99};
 const std::vector<double> kArmDisposeFromGround = {0.69, 0.19, 0.0};
 const std::vector<double> kArmZero = {0.0, 0.0, 0.0};
 const std::vector<double> kGripperFullClose = {0.0, 0.0};
+// Joint limits of the arm, see quad_manipulator_sim.xacro.
+const std::vector<double> kArmLowerLimits = {-3.14, -3.14, -5.19};
+const std::vector<double> kArmUpperLimits = {3.14, 3.14, 0.0};
 // The robot has settled when it meets both tolerances for this long.
 constexpr double kSettledPositionTolerance = 0.05;  // in meters
 constexpr double kSettledVelocityTolerance = 0.1;   // in m/s
 constexpr double kSettledDuration = 1.0;            // in seconds
+// Visual servoing.
+const std::vector<double> kArmGrab = {0.0, 2.10, -1.85};  // Keeps the apple in view of the camera.
+const std::vector<double> kGripperGrab = {-0.4, 0.4};
+// Held apples are this far in front of arm_eef, along its x axis. The tip cannot reach the centre of the apple, since
+// arm_link_3 would touch the apple first.
+constexpr double kGrabPointOffset = 0.032;       // in meters
+constexpr double kServoRate = 20.0;              // in Hz
+constexpr size_t kMaxWaitingApples = 10;
+constexpr double kArmStreamDuration = 0.1;       // in seconds
+constexpr double kArmMoveDuration = 4.0;         // in seconds
+constexpr double kGripperCloseDuration = 1.0;    // in seconds
+// The arm stops following the apple when both fingers are closed to this. In parked tests the apple was attached at
+// 0.50 to 0.55, after at least 0.1 s of contact.
+constexpr double kFollowUntilFinger = 0.62;      // in rad
+constexpr double kBackAwaySpeed = 0.05;          // in m/s
+constexpr double kBackAwayTolerance = 0.1;       // in meters
+constexpr double kBackAwayTimeout = 10.0;        // in seconds, after the setpoint stops
+constexpr double kMinBackAwayDistance = 0.02;    // in meters
 }  // namespace
 
 QuadManipulator::QuadManipulator() {
@@ -96,6 +117,29 @@ QuadManipulator::QuadManipulator() {
   fk_solver_ = std::make_shared<KDL::ChainFkSolverPos_recursive>(*eef_chain_);
   vel_solver_ = std::make_shared<KDL::ChainIkSolverVel_pinv>(*eef_chain_);
   ik_solver_ = std::make_shared<KDL::ChainIkSolverPos_NR>(*eef_chain_, *fk_solver_, *vel_solver_, 1000, 1e-6);
+  KDL::Chain grab_chain;
+  if (!kdl_tree_->getChain(kBaseLinkFrame, kArmTipLinkFrame, grab_chain) ||
+      grab_chain.getNrOfJoints() != kArmJointNames.size()) {
+    const std::string err_msg = "KDL parser failed to get chain between " + std::string(kBaseLinkFrame) + " and " +
+                                std::string(kArmTipLinkFrame) + ".";
+    ROS_ERROR("%s", err_msg.c_str());
+    throw std::runtime_error(err_msg);
+  }
+  grab_chain.addSegment(KDL::Segment("grab_point", KDL::Joint(KDL::Joint::None),
+                                     KDL::Frame(KDL::Vector(kGrabPointOffset, 0.0, 0.0))));
+  const auto to_eigen = [](const std::vector<double> &v) {
+    return Eigen::VectorXd(Eigen::Map<const Eigen::VectorXd>(v.data(), v.size()));
+  };
+  arm_servo_ = std::make_unique<ArmServo>(grab_chain, to_eigen(kArmGrab), to_eigen(kArmLowerLimits),
+                                          to_eigen(kArmUpperLimits));
+  servo_params_.grab_point = arm_servo_->grab_point(to_eigen(kArmGrab));
+  apple_sub_ = nh_.subscribe<geometry_msgs::PointStamped>(
+      "apple_tracker/position", 5, [this](const geometry_msgs::PointStamped::ConstPtr &msg) {
+        apples_.push_back(*msg);
+        if (apples_.size() > kMaxWaitingApples) {
+          apples_.pop_front();
+        }
+      });
   // Start this last: the constructor can throw above, and a running thread must be joined.
   hold_thread_ = std::thread(&QuadManipulator::stream_hold_setpoint, this);
 }
@@ -655,6 +699,284 @@ bool QuadManipulator::wait_until_settled(const ros::Duration &timeout) {
   }
   ROS_ERROR("Robot could not settle, it is %.1f cm from the target at %.2f m/s", 100.0 * dist, speed);
   return false;
+}
+
+bool QuadManipulator::move_joints_once(const ros::Publisher &publisher, const std::vector<std::string> &joint_names,
+                                       const std::vector<double> &desired, double duration) {
+  trajectory_msgs::JointTrajectory trajectory;
+  trajectory.joint_names = joint_names;
+  trajectory.points.resize(1);
+  trajectory.points[0].positions = desired;
+  trajectory.points[0].time_from_start = ros::Duration(duration);
+  publisher.publish(trajectory);
+  ros::Rate rate(20.0);
+  const ros::Time end_time = ros::Time::now() + ros::Duration(duration + 2.0);
+  while (ros::ok() && !in_pose(joint_names, desired) && ros::Time::now() < end_time) {
+    ros::spinOnce();
+    rate.sleep();
+  }
+  return in_pose(joint_names, desired);
+}
+
+bool QuadManipulator::move_to_grab_configuration() {
+  return move_joints_once(arm_control_pub_, kArmJointNames, kArmGrab, kArmMoveDuration);
+}
+
+geometry_msgs::PoseStamped QuadManipulator::get_standoff_pose(const geometry_msgs::PointStamped &apple, double yaw,
+                                                              double distance) const {
+  const Eigen::AngleAxisd rotation(yaw, Eigen::Vector3d::UnitZ());
+  const Eigen::Vector3d position = Eigen::Vector3d(apple.point.x, apple.point.y, apple.point.z) -
+                                   rotation * (servo_params_.grab_point + distance * Eigen::Vector3d::UnitX());
+  geometry_msgs::PoseStamped pose;
+  pose.header = apple.header;
+  tf::poseEigenToMsg(Eigen::Affine3d(Eigen::Translation3d(position) * rotation), pose.pose);
+  return pose;
+}
+
+Eigen::VectorXd QuadManipulator::get_arm_joints() const {
+  Eigen::VectorXd joints(kArmJointNames.size());
+  for (size_t i = 0; i < kArmJointNames.size(); i++) {
+    joints(i) = joint_states_.at(kArmJointNames[i]);
+  }
+  return joints;
+}
+
+Eigen::Vector3d QuadManipulator::get_forward() const {
+  Eigen::Quaterniond orientation;
+  tf::quaternionMsgToEigen(local_pose_.pose.orientation, orientation);
+  Eigen::Vector3d forward = orientation * Eigen::Vector3d::UnitX();
+  forward.z() = 0.0;
+  return forward.normalized();
+}
+
+bool QuadManipulator::can_servo() {
+  return is_holding() && (!current_state_.armed || current_state_.mode == kOffboardMode);
+}
+
+std::optional<Eigen::Vector3d> QuadManipulator::get_hold_position() {
+  std::lock_guard<std::mutex> lock(hold_mutex_);
+  if (!hold_setpoint_) {
+    return std::nullopt;
+  }
+  const auto &p = hold_setpoint_->pose.position;
+  return Eigen::Vector3d(p.x, p.y, p.z);
+}
+
+bool QuadManipulator::set_hold_position(const Eigen::Vector3d &position) {
+  std::lock_guard<std::mutex> lock(hold_mutex_);
+  if (!hold_setpoint_) {
+    return false;
+  }
+  tf::pointEigenToMsg(position, hold_setpoint_->pose.position);
+  return true;
+}
+
+std::optional<AppleObservation> QuadManipulator::to_observation(const geometry_msgs::PointStamped &apple) {
+  const std::string base_frame = get_qualified_frame(nh_, kBaseLinkFrame);
+  const std::string map_frame = get_qualified_frame(nh_, kMapFrame);
+  try {
+    Eigen::Affine3d base_T_camera, map_T_base;
+    // The camera is fixed to the base, so its position does not depend on PX4's estimate.
+    tf::transformMsgToEigen(tf_buffer_->lookupTransform(base_frame, apple.header.frame_id, ros::Time(0)).transform,
+                            base_T_camera);
+    // Only the attitude of the robot is used, from the time of the image.
+    tf::transformMsgToEigen(tf_buffer_->lookupTransform(map_frame, base_frame, apple.header.stamp).transform,
+                            map_T_base);
+    return AppleObservation{apple.header.stamp.toSec(),
+                            base_T_camera * Eigen::Vector3d(apple.point.x, apple.point.y, apple.point.z),
+                            map_T_base.linear()};
+  } catch (const tf2::TransformException &e) {
+    ROS_DEBUG("Cannot use an apple position yet: %s", e.what());
+    return std::nullopt;
+  }
+}
+
+std::optional<AppleObservation> QuadManipulator::take_observation() {
+  for (size_t i = apples_.size(); i-- > 0;) {
+    const auto observation = to_observation(apples_[i]);
+    if (observation) {
+      apples_.erase(apples_.begin(), apples_.begin() + i + 1);
+      return observation;
+    }
+  }
+  return std::nullopt;
+}
+
+ServoCommand QuadManipulator::servo_step(VisualServo &servo, const ros::Time &previous) {
+  const ros::Time now = ros::Time::now();
+  const ServoCommand command =
+      servo.update(now.toSec(), take_observation(), arm_servo_->grab_point(get_arm_joints()));
+  if (command.state == ServoState::APPROACHING || command.state == ServoState::READY) {
+    const Eigen::VectorXd joints = arm_servo_->step(command.arm_target, (now - previous).toSec());
+    trajectory_msgs::JointTrajectory trajectory;
+    trajectory.joint_names = kArmJointNames;
+    trajectory.points.resize(1);
+    trajectory.points[0].positions.assign(joints.data(), joints.data() + joints.size());
+    trajectory.points[0].time_from_start = ros::Duration(kArmStreamDuration);
+    arm_control_pub_.publish(trajectory);
+  }
+  return command;
+}
+
+bool QuadManipulator::close_on_apple(VisualServo &servo) {
+  servo.hold_base();
+  trajectory_msgs::JointTrajectory trajectory;
+  trajectory.joint_names = kGraspJointNames;
+  trajectory.points.resize(1);
+  trajectory.points[0].positions = kGripperGrab;
+  trajectory.points[0].time_from_start = ros::Duration(kGripperCloseDuration);
+  hand_control_pub_.publish(trajectory);
+
+  // Once the apple is held it moves with the arm, so following it would never end. Stop before the fingers reach it.
+  ros::Rate rate(kServoRate);
+  const ros::Time start_time = ros::Time::now();
+  ros::Time previous = start_time;
+  while (ros::ok() && (ros::Time::now() - start_time).toSec() < kGripperCloseDuration + 2.0) {
+    ros::spinOnce();
+    if (in_pose(kGraspJointNames, kGripperGrab)) {
+      return true;
+    }
+    bool following = true;
+    for (const auto &name : kGraspJointNames) {
+      following = following && std::abs(joint_states_[name]) > kFollowUntilFinger;
+    }
+    if (!following) {
+      servo.freeze();
+    } else {
+      // If the fingers hide the apple, this keeps the last command.
+      const ros::Time now = ros::Time::now();
+      servo_step(servo, previous);
+      previous = now;
+    }
+    rate.sleep();
+  }
+  ROS_ERROR("Failed to close gripper on the apple!");
+  return false;
+}
+
+bool QuadManipulator::approach_apple(double &forward_travel, bool close, const ros::Duration &timeout) {
+  forward_travel = 0.0;
+  // Only use positions that arrive from now on.
+  ros::spinOnce();
+  apples_.clear();
+  const auto start = get_hold_position();
+  if (!start || !can_servo()) {
+    ROS_ERROR("Cannot approach the apple, the robot is not holding its position!");
+    return false;
+  }
+  const Eigen::Vector3d forward = get_forward();
+  const ros::Time start_time = ros::Time::now();
+  VisualServo servo(servo_params_, *start, std::atan2(forward.y(), forward.x()), start_time.toSec());
+  arm_servo_->reset(get_arm_joints());
+
+  ros::Rate rate(kServoRate);
+  ros::Time previous = start_time;
+  while (ros::ok()) {
+    ros::spinOnce();
+    const ros::Time now = ros::Time::now();
+    if (now - start_time > timeout) {
+      ROS_ERROR("Could not reach the apple in time!");
+      return false;
+    }
+    if (!can_servo()) {
+      ROS_ERROR("Robot stopped holding its position during the approach!");
+      return false;
+    }
+    const ServoCommand command = servo_step(servo, previous);
+    previous = now;
+    forward_travel = servo.forward_travel();
+    if (command.state == ServoState::LOST) {
+      ROS_ERROR("Lost the apple!");
+      return false;
+    }
+    if (!set_hold_position(command.base_setpoint)) {
+      ROS_ERROR("Robot stopped holding its position during the approach!");
+      return false;
+    }
+    if (command.state == ServoState::READY) {
+      ROS_INFO("Grab point is %.1f cm from the apple, ready to close the gripper",
+               100.0 * servo.grab_error().value_or(0.0));
+      return !close || close_on_apple(servo);
+    }
+    if (servo.grab_error()) {
+      ROS_INFO_THROTTLE(1.0, "Approaching: %.1f cm to go, grab point is %.1f cm from the apple",
+                        100.0 * servo.standoff(), 100.0 * *servo.grab_error());
+    }
+    rate.sleep();
+  }
+  return false;
+}
+
+bool QuadManipulator::back_away(const Eigen::Vector3d &forward, double distance) {
+  if (distance < kMinBackAwayDistance) {
+    return true;
+  }
+  const auto setpoint = get_hold_position();
+  if (!setpoint) {
+    ROS_ERROR("Cannot back away, the robot is not holding its position!");
+    return false;
+  }
+  ROS_INFO("Backing away by %.1f cm", 100.0 * distance);
+  const auto travel = [this, &forward]() {
+    const auto &p = local_pose_.pose.position;
+    return -Eigen::Vector3d(p.x, p.y, p.z).dot(forward);
+  };
+  ros::spinOnce();
+  const double start_travel = travel();
+  const ros::Time start_time = ros::Time::now();
+  const double duration = distance / kBackAwaySpeed;
+  ros::Rate rate(kServoRate);
+  while (ros::ok() && can_servo()) {
+    ros::spinOnce();
+    const double elapsed = (ros::Time::now() - start_time).toSec();
+    if (!set_hold_position(*setpoint - std::min(kBackAwaySpeed * elapsed, distance) * forward)) {
+      break;
+    }
+    if (elapsed >= duration) {
+      if (travel() - start_travel > distance - kBackAwayTolerance) {
+        return true;
+      }
+      if (elapsed > duration + kBackAwayTimeout) {
+        break;
+      }
+    }
+    rate.sleep();
+  }
+  ROS_ERROR("Robot could not back away!");
+  return false;
+}
+
+bool QuadManipulator::pick_with_camera(const geometry_msgs::PoseStamped &standoff_pose) {
+  if (!hold_still(standoff_pose)) {
+    ROS_ERROR("Failed to hold still before approaching the apple!");
+    return false;
+  }
+  if (!wait_until_settled()) {
+    ROS_ERROR("Failed to settle before approaching the apple!");
+    return false;
+  }
+  // The robot is still away from the tree here, so the arm can fold if any of these fail.
+  bool success = open_gripper() && move_to_grab_configuration();
+  if (!success) {
+    ROS_ERROR("Failed to get ready for the approach!");
+  } else {
+    const Eigen::Vector3d forward = get_forward();
+    double forward_travel = 0.0;
+    success = approach_apple(forward_travel, true);
+    if (!back_away(forward, forward_travel)) {
+      ROS_ERROR("Keeping the arm out, since folding it could hit the tree!");
+      return false;
+    }
+  }
+  if (!move_joints_once(arm_control_pub_, kArmJointNames, kArmZero, kArmMoveDuration)) {
+    ROS_ERROR("Failed to fold the arm after approaching the apple!");
+    success = false;
+  }
+  if (!success) {
+    ROS_INFO("Closing gripper as pick failure recovery.");
+    close_gripper();
+  }
+  return success;
 }
 
 bool QuadManipulator::pick(const geometry_msgs::PoseStamped &base_pose, const geometry_msgs::PoseStamped &eef_pose) {
