@@ -40,6 +40,10 @@ const std::vector<double> kArmDisposeFromAir = {0.0, -0.37, -0.99};
 const std::vector<double> kArmDisposeFromGround = {0.69, 0.19, 0.0};
 const std::vector<double> kArmZero = {0.0, 0.0, 0.0};
 const std::vector<double> kGripperFullClose = {0.0, 0.0};
+// The robot has settled when it meets both tolerances for this long.
+constexpr double kSettledPositionTolerance = 0.05;  // in meters
+constexpr double kSettledVelocityTolerance = 0.1;   // in m/s
+constexpr double kSettledDuration = 1.0;            // in seconds
 }  // namespace
 
 QuadManipulator::QuadManipulator() {
@@ -616,10 +620,51 @@ bool QuadManipulator::move_eef(const geometry_msgs::PoseStamped &eef_pose) {
   }
 }
 
+bool QuadManipulator::wait_until_settled(const ros::Duration &timeout) {
+  ros::Rate rate(20.0);
+  const ros::Time end_time = ros::Time::now() + timeout;
+  ros::Time settled_since;
+  double dist = 0.0;
+  double speed = 0.0;
+  while (ros::ok() && ros::Time::now() < end_time) {
+    ros::spinOnce();
+    std::optional<geometry_msgs::PoseStamped> setpoint;
+    {
+      std::lock_guard<std::mutex> lock(hold_mutex_);
+      setpoint = hold_setpoint_;
+    }
+    if (!setpoint) {
+      ROS_ERROR("Cannot settle, no pose is being held!");
+      return false;
+    }
+    const auto &target = setpoint->pose.position;
+    const auto &current = local_pose_.pose.position;
+    const auto &velocity = local_velocity_.twist.linear;
+    dist = Eigen::Vector3d(current.x - target.x, current.y - target.y, current.z - target.z).norm();
+    speed = Eigen::Vector3d(velocity.x, velocity.y, velocity.z).norm();
+    const ros::Time now = ros::Time::now();
+    if (dist > kSettledPositionTolerance || speed > kSettledVelocityTolerance) {
+      settled_since = ros::Time();
+    } else if (settled_since.isZero()) {
+      settled_since = now;
+    } else if ((now - settled_since).toSec() >= kSettledDuration) {
+      ROS_INFO("Robot settled, %.1f cm from the target at %.2f m/s", 100.0 * dist, speed);
+      return true;
+    }
+    rate.sleep();
+  }
+  ROS_ERROR("Robot could not settle, it is %.1f cm from the target at %.2f m/s", 100.0 * dist, speed);
+  return false;
+}
+
 bool QuadManipulator::pick(const geometry_msgs::PoseStamped &base_pose, const geometry_msgs::PoseStamped &eef_pose) {
   // Hold robot still before computing IK. The hold continues after this returns, until the next base move.
   if (!hold_still(base_pose)) {
     ROS_ERROR("Failed to hold still in pick action!");
+    return false;
+  }
+  if (!wait_until_settled()) {
+    ROS_ERROR("Failed to settle in pick action!");
     return false;
   }
   enum FailState { GRIPPER_OPEN, ARM_MOVED, NO_FAIL, NO_ACTION_NEEDED };

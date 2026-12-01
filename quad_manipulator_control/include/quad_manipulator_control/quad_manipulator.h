@@ -96,7 +96,7 @@ class QuadManipulator {
 
   /**
    * @brief Initiates pick sequence:
-   *  1. Holds @p base_pose.
+   *  1. Holds @p base_pose and waits for the robot to settle there.
    *  2. Opens gripper
    *  3. Moves the manipulator such that the end effector is located at pose.
    *  4. Closes gripper.
@@ -182,6 +182,13 @@ class QuadManipulator {
   std::optional<Eigen::Affine3d> express_in_earth(const geometry_msgs::PoseStamped& pose, bool should_invert);
 
  private:
+  /**
+   * @brief Waits until the robot stays close to the pose being held and moves slowly, according to its estimate.
+   * @param timeout Timeout in seconds.
+   * @returns True if the robot settled, false on timeout or if no pose is being held.
+   */
+  bool wait_until_settled(const ros::Duration &timeout = ros::Duration(30));
+
   /**
    * @brief Streams the hold setpoint, if there is one, until the object is destroyed.
    */
