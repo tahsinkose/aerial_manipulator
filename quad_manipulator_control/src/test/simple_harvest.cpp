@@ -2,18 +2,39 @@
 
 #include <quad_manipulator_control/quad_manipulator.h>
 #include <quad_manipulator_control/utils.h>
+#include <quad_manipulator_msgs/FakeGraspingEvent.h>
 
 #include <eigen_conversions/eigen_msg.h>
+#include <geometry_msgs/PointStamped.h>
 #include <geometry_msgs/PoseStamped.h>
 #include <ros/ros.h>
 
+#include <string>
+
 namespace {
-const Eigen::Affine3d earth_T_apple(Eigen::Translation3d(Eigen::Vector3d(7.765, -0.08, 0.28)));
-// A known pose with a good IK solution
-const Eigen::Affine3d base_link_T_apple(Eigen::Translation3d(0.182947, 0.0, -0.227281));
+// Centre of the apple, which is about 3 cm above the origin of its link.
+const Eigen::Affine3d earth_T_apple(Eigen::Translation3d(Eigen::Vector3d(7.737, -0.075, 0.274)));
+// Part of the apple's collision name in Gazebo. Collisions of the tree itself do not contain this.
+constexpr const char *kAppleName = "apple::link";
+// The robot faces the apple along earth -x.
+constexpr double kYaw = 3.14;
 }
 
 TEST(QuadManipulatorTest, SimpleHarvest) {
+  // Track what the gripper holds according to Gazebo. Callbacks are processed while QuadManipulator spins.
+  using quad_manipulator_msgs::FakeGraspingEvent;
+  std::string held_object;
+  ros::NodeHandle nh;
+  const boost::function<void(const FakeGraspingEvent::ConstPtr &)> grasping_cb =
+      [&held_object](const FakeGraspingEvent::ConstPtr &msg) {
+        if (msg->event_type == FakeGraspingEvent::GRASPING) {
+          held_object = msg->object;
+        } else if (msg->event_type == FakeGraspingEvent::DETACH && msg->object == held_object) {
+          held_object.clear();
+        }
+      };
+  const ros::Subscriber grasping_sub = nh.subscribe<FakeGraspingEvent>("fake_grasping_status", 10, grasping_cb);
+
   QuadManipulator quad_manip;
   // 1 - Connect
   ROS_INFO("Connecting...");
@@ -22,22 +43,22 @@ TEST(QuadManipulatorTest, SimpleHarvest) {
   // 2 - Takeoff
   ROS_INFO("Takeoff...");
   ASSERT_TRUE(quad_manip.takeoff());
-  geometry_msgs::PoseStamped base_link_T_apple_ros;
-  base_link_T_apple_ros.header.frame_id = "uav1/base_link";
-  tf::poseEigenToMsg(base_link_T_apple, base_link_T_apple_ros.pose);
-  const auto apple_T_base_link_in_earth = quad_manip.express_in_earth(base_link_T_apple_ros, true);
-  ASSERT_TRUE(apple_T_base_link_in_earth) << "Could not compute apple_T_base_link in earth frame!";
-  ROS_INFO("apple_T_base_link: %s", ToString(*apple_T_base_link_in_earth, "earth").c_str());
-  // 3- Move to pre-grab location
-  geometry_msgs::PoseStamped earth_T_base_target_ros;
-  Eigen::Affine3d earth_T_base_target = earth_T_apple * *apple_T_base_link_in_earth;
-  ROS_INFO("earth_T_base_target: %s", ToString(earth_T_base_target, "earth").c_str());
-  earth_T_base_target_ros.header.frame_id = "earth";
-  tf::poseEigenToMsg(earth_T_base_target, earth_T_base_target_ros.pose);
-  quad_manip.move_base(earth_T_base_target_ros, 0.05);
+  // 3- Move to where the approach starts. This only needs the approximate position of the apple, the camera is used
+  // from there.
+  geometry_msgs::PointStamped apple_in_earth;
+  apple_in_earth.header.frame_id = "earth";
+  tf::pointEigenToMsg(earth_T_apple.translation(), apple_in_earth.point);
+  const geometry_msgs::PoseStamped standoff_pose = quad_manip.get_standoff_pose(apple_in_earth, kYaw);
+  ROS_INFO("Standoff pose: %s", ToString(standoff_pose).c_str());
+  quad_manip.move_base(standoff_pose, 0.05);
   // 4- Start picking sequence.
   ROS_INFO("Pick Apple...");
-  ASSERT_TRUE(quad_manip.pick(earth_T_base_target_ros, base_link_T_apple_ros));
+  ASSERT_GT(grasping_sub.getNumPublishers(), 0u) << "Nothing is publishing grasping events!";
+  ASSERT_TRUE(quad_manip.pick_with_camera(standoff_pose));
+  // The arm and gripper can move as commanded without grasping anything, so check that the apple is still held.
+  ros::spinOnce();
+  ASSERT_NE(held_object.find(kAppleName), std::string::npos)
+      << "Robot could not grasp the apple! Held object: " << (held_object.empty() ? "none" : held_object);
   // 5- Dispose apple.
   ROS_INFO("Dispose Apple...");
   ASSERT_TRUE(quad_manip.dispose());

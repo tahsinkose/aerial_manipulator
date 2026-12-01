@@ -11,6 +11,8 @@
           <arg name="y" value="0.0" />
           <arg name="yaw" value="3.14" />
       </include>
+      <node name="apple_tracker" pkg="quad_manipulator_perception" type="apple_tracker.py" output="screen"/>
+      <node name="grasp_error_tracker" pkg="quad_manipulator_gazebo" type="grasp_error_tracker.py" output="screen"/>
       <test test-name="test_simple_harvest" pkg="quad_manipulator_control" type="test_simple_harvest" time-limit="360.0"/>
   </group>
 </launch>
