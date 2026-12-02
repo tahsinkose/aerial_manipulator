@@ -83,17 +83,5 @@
       <name>wall2</name>
       <pose>0.56 -16.05 0 0 0 0</pose>
     </include>
-
-    <include>
-      <uri>model://cafe_table</uri>
-      <name>target_table</name>
-      <pose>16.4485 -14.8338 0 0 0 0</pose>
-    </include>
-
-    <include>
-      <uri>model://cafe_table</uri>
-      <name>source_table</name>
-      <pose>15.2534 13.9765 0 0 0 0</pose>
-    </include>
   </world>
 </sdf>
