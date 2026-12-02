@@ -1064,6 +1064,30 @@ bool QuadManipulator::dispose() {
   return true;
 }
 
+bool QuadManipulator::return_and_land(double altitude) {
+  if (!takeoff(altitude, 2.0)) {
+    ROS_ERROR("Failed to climb before returning!");
+    return false;
+  }
+  // The map frame starts where the robot took off.
+  geometry_msgs::PoseStamped start;
+  start.pose.position.z = altitude;
+  start.pose.orientation = local_pose_.pose.orientation;
+  if (!move_base(start, 0.1, 2.0)) {
+    ROS_ERROR("Failed to return to the start!");
+    return false;
+  }
+  if (!land()) {
+    ROS_ERROR("Failed to land at the start!");
+    return false;
+  }
+  if (!wait_for_armed(false)) {
+    ROS_ERROR("Failed to disarm after landing!");
+    return false;
+  }
+  return true;
+}
+
 bool QuadManipulator::hold_still(std::optional<geometry_msgs::PoseStamped> pose) {
   geometry_msgs::PoseStamped msg;
   if (pose) {

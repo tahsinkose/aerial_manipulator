@@ -31,6 +31,7 @@
 
 class QuadManipulator {
  static constexpr double kDefaultTakeoffAltitude = 1.5;  // in meters.
+ static constexpr double kReturnAltitude = 0.8;          // in meters.
  public:
   QuadManipulator();
   ~QuadManipulator();
@@ -160,6 +161,14 @@ class QuadManipulator {
    * @returns True if all steps succeed, false otherwise.
    */
   bool dispose();
+
+  /**
+   * @brief Climbs to @p altitude where it is, flies to where the robot took off from at that altitude, lands and
+   * disarms. Climbing first keeps the robot clear of anything below it, such as a basket.
+   * @param altitude Altitude of the flight back, in the map frame.
+   * @returns True if the robot landed at the start and disarmed, false otherwise.
+   */
+  bool return_and_land(double altitude = kReturnAltitude);
 
   /**
    * @brief Opens the gripper to the limits.
