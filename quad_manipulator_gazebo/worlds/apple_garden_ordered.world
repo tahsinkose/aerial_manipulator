@@ -48,7 +48,7 @@
          static, since their apples couldn't be picked. Each tree and its basket are placed as in simple_harvest.world. -->
     <include>
       <name>harvest_tree_1</name>
-      <uri>model://apple_tree</uri>
+      <uri>model://harvest_apple_tree_1</uri>
       <pose>11 -6 0 0 0 0</pose>
     </include>
     <include>
@@ -58,7 +58,7 @@
     </include>
     <include>
       <name>harvest_tree_2</name>
-      <uri>model://apple_tree</uri>
+      <uri>model://harvest_apple_tree_2</uri>
       <pose>11 -2 0 0 0 0</pose>
     </include>
     <include>
@@ -68,7 +68,7 @@
     </include>
     <include>
       <name>harvest_tree_3</name>
-      <uri>model://apple_tree</uri>
+      <uri>model://harvest_apple_tree_3</uri>
       <pose>11 2 0 0 0 0</pose>
     </include>
     <include>
@@ -78,7 +78,7 @@
     </include>
     <include>
       <name>harvest_tree_4</name>
-      <uri>model://apple_tree</uri>
+      <uri>model://harvest_apple_tree_4</uri>
       <pose>11 6 0 0 0 0</pose>
     </include>
     <include>
