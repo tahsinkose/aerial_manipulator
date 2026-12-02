@@ -40,6 +40,9 @@ target_link_libraries(batch_test_reco_orchard quad_manipulator)
 add_executable(simple_fly_test src/simple_fly_test.cpp)
 target_link_libraries(simple_fly_test quad_manipulator)
 
+add_executable(harvest src/harvest_node.cpp)
+target_link_libraries(harvest quad_manipulator)
+
 
 
 if(CATKIN_ENABLE_TESTING)
