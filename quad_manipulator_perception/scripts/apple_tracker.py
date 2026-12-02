@@ -9,11 +9,19 @@ don't depend on PX4's position estimate.
 It only publishes when it sees the apple, so users must treat an old stamp as a
 lost apple. It keeps following the same apple, and only picks another one after
 it hasn't seen it for lost_timeout seconds.
+
+It starts with the apple closest to the camera. If the private parameters
+expected_x, expected_y and expected_z give where the apple to follow is, in
+expected_frame (earth by default), it starts with the apple nearest that
+position instead, if one is within max_start_distance of it. That picks the
+right apple out of a bunch.
 """
 import cv2
 import message_filters
 import numpy as np
 import rospy
+import tf2_geometry_msgs  # noqa: F401, registers PointStamped with tf2.
+import tf2_ros
 from cv_bridge import CvBridge
 from geometry_msgs.msg import PointStamped
 from sensor_msgs.msg import CameraInfo, Image
@@ -127,15 +135,23 @@ class AppleTracker:
         self.position = None
         self.stamp = None
 
-    def update(self, centres, stamp):
-        """Returns the position of the followed apple, or None if not seen."""
+    def update(self, centres, stamp, expected=None, max_start_distance=0.1):
+        """Returns the position of the followed apple, or None if not seen.
+
+        If expected is given, it starts with the apple nearest it, if one is
+        within max_start_distance, and with none otherwise.
+        """
         if self.stamp is not None and \
                 not 0.0 <= stamp - self.stamp <= self.lost_timeout:
             self.position = None
             self.stamp = None
         if not centres:
             return None
-        if self.position is None:
+        if self.position is None and expected is not None:
+            best = min(centres, key=lambda c: np.linalg.norm(c - expected))
+            if np.linalg.norm(best - expected) > max_start_distance:
+                return None
+        elif self.position is None:
             # Start with the closest apple.
             best = min(centres, key=np.linalg.norm)
         else:
@@ -157,6 +173,18 @@ class AppleTrackerNode:
         self.tracker = AppleTracker(
             max_jump=rospy.get_param('~max_jump', 0.05),
             lost_timeout=rospy.get_param('~lost_timeout', 1.0))
+        self.expected = None
+        if rospy.has_param('~expected_x'):
+            self.expected = PointStamped()
+            self.expected.header.frame_id = rospy.get_param(
+                '~expected_frame', 'earth')
+            self.expected.point.x = rospy.get_param('~expected_x')
+            self.expected.point.y = rospy.get_param('~expected_y')
+            self.expected.point.z = rospy.get_param('~expected_z')
+            self.max_start_distance = rospy.get_param(
+                '~max_start_distance', 0.1)
+            self.tf_buffer = tf2_ros.Buffer()
+            self.tf_listener = tf2_ros.TransformListener(self.tf_buffer)
         self.pub = rospy.Publisher(
             'apple_tracker/position', PointStamped, queue_size=1)
         subs = [
@@ -177,7 +205,21 @@ class AppleTrackerNode:
         depth = self.bridge.imgmsg_to_cv2(depth_msg, desired_encoding='32FC1')
         centres = self.detector.detect(
             rgb, depth, info.K[0], info.K[4], info.K[2], info.K[5])
-        position = self.tracker.update(centres, rgb_msg.header.stamp.to_sec())
+        expected = None
+        if self.expected is not None and self.tracker.position is None:
+            try:
+                point = self.tf_buffer.transform(
+                    self.expected, rgb_msg.header.frame_id,
+                    rospy.Duration(0.1)).point
+            except (tf2_ros.LookupException, tf2_ros.ConnectivityException,
+                    tf2_ros.ExtrapolationException) as error:
+                rospy.logwarn_throttle(
+                    5.0, 'No expected apple position yet: %s', error)
+                return
+            expected = np.array([point.x, point.y, point.z])
+        position = self.tracker.update(
+            centres, rgb_msg.header.stamp.to_sec(), expected,
+            getattr(self, 'max_start_distance', 0.1))
         if position is None:
             return
         msg = PointStamped()
