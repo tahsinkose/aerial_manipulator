@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- Four robots start between two tree columns and each harvests a tree of the second column, flying paths planned for
+       the team with sBiRRT* so that they keep clear of each other. Their own shortest paths would cross. -->
+  <arg name="world" value="$(find quad_manipulator_gazebo)/worlds/apple_garden_ordered.world" />
+  <!-- Set gui and rviz to false to run without windows. -->
+  <arg name="gui" default="true"/>
+  <arg name="rviz" default="true"/>
+  <!-- Set to true to add a wide camera for recording, publishing /overview_camera/image_raw. -->
+  <arg name="overview_camera" default="false"/>
+  <arg name="camera_x" default="21.5"/>
+  <arg name="camera_y" default="0.0"/>
+  <arg name="camera_z" default="4.0"/>
+  <arg name="camera_pitch" default="0.33"/>
+  <arg name="camera_yaw" default="3.1416"/>
+  <include file="$(find quad_manipulator_gazebo)/launch/internal/sim.launch">
+    <arg name="world" value="$(arg world)"/>
+    <arg name="use_plot_juggler" value="false"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="rviz" value="$(arg rviz)"/>
+  </include>
+  <include if="$(arg overview_camera)" file="$(find quad_manipulator_gazebo)/launch/internal/overview_camera.launch">
+    <arg name="x" value="$(arg camera_x)"/>
+    <arg name="y" value="$(arg camera_y)"/>
+    <arg name="z" value="$(arg camera_z)"/>
+    <arg name="pitch" value="$(arg camera_pitch)"/>
+    <arg name="yaw" value="$(arg camera_yaw)"/>
+  </include>
+  <!-- The starts must match the planner configuration. -->
+  <include file="$(find quad_manipulator_gazebo)/launch/internal/spawn_drones.launch">
+    <arg name="uav1_x" value="9.0"/>
+    <arg name="uav1_y" value="-4.0"/>
+    <arg name="uav2_x" value="9.0"/>
+    <arg name="uav2_y" value="0.0"/>
+    <arg name="uav3_x" value="9.0"/>
+    <arg name="uav3_y" value="4.0"/>
+    <arg name="uav4_x" value="9.0"/>
+    <arg name="uav4_y" value="8.0"/>
+    <arg name="yaw" value="3.14"/>
+  </include>
+  <node name="team_planner" pkg="quad_manipulator_planning" type="team_planner" output="screen">
+    <rosparam command="load" file="$(find quad_manipulator_planning)/config/orchard_team.yaml"/>
+  </node>
+  <!-- uav1 harvests harvest_tree_2, uav2 harvest_tree_1, uav3 harvest_tree_4 and uav4 harvest_tree_3. -->
+  <group ns="uav1">
+    <node name="apple_tracker" pkg="quad_manipulator_perception" type="apple_tracker.py" output="screen"/>
+    <node name="harvest" pkg="quad_manipulator_control" type="harvest" output="screen">
+      <param name="apple_name" value="harvest_tree_2::apple::link"/>
+      <param name="apple_x" value="11.037"/>
+      <param name="apple_y" value="-2.108"/>
+      <param name="apple_z" value="0.274"/>
+      <param name="yaw" value="3.14"/>
+      <param name="use_team_path" value="true"/>
+    </node>
+  </group>
+  <group ns="uav2">
+    <node name="apple_tracker" pkg="quad_manipulator_perception" type="apple_tracker.py" output="screen"/>
+    <node name="harvest" pkg="quad_manipulator_control" type="harvest" output="screen">
+      <param name="apple_name" value="harvest_tree_1::apple::link"/>
+      <param name="apple_x" value="11.037"/>
+      <param name="apple_y" value="-6.108"/>
+      <param name="apple_z" value="0.274"/>
+      <param name="yaw" value="3.14"/>
+      <param name="use_team_path" value="true"/>
+    </node>
+  </group>
+  <group ns="uav3">
+    <node name="apple_tracker" pkg="quad_manipulator_perception" type="apple_tracker.py" output="screen"/>
+    <node name="harvest" pkg="quad_manipulator_control" type="harvest" output="screen">
+      <param name="apple_name" value="harvest_tree_4::apple::link"/>
+      <param name="apple_x" value="11.037"/>
+      <param name="apple_y" value="5.892"/>
+      <param name="apple_z" value="0.274"/>
+      <param name="yaw" value="3.14"/>
+      <param name="use_team_path" value="true"/>
+    </node>
+  </group>
+  <group ns="uav4">
+    <node name="apple_tracker" pkg="quad_manipulator_perception" type="apple_tracker.py" output="screen"/>
+    <node name="harvest" pkg="quad_manipulator_control" type="harvest" output="screen">
+      <param name="apple_name" value="harvest_tree_3::apple::link"/>
+      <param name="apple_x" value="11.037"/>
+      <param name="apple_y" value="1.892"/>
+      <param name="apple_z" value="0.274"/>
+      <param name="yaw" value="3.14"/>
+      <param name="use_team_path" value="true"/>
+    </node>
+  </group>
+</launch>
