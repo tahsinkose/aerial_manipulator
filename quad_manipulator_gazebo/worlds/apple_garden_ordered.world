@@ -86,36 +86,148 @@
       <uri>model://basket</uri>
       <pose>12.16 5.857 -0.239 0 0 0</pose>
     </include>
-    <population name="orchard1">
-      <model name="apple_tree">
-        <include>
-          <static>true</static>
-          <uri>model://apple_tree</uri>
-        </include>
-      </model>
-      <pose>3 0 0 0 0 0</pose>
-      <distribution>
-        <type>grid</type>
-        <rows>4</rows>
-        <cols>3</cols>
-        <step>4 4 0</step>
-      </distribution>
-    </population>
-    <population name="orchard2">
-      <model name="apple_tree_2">
-        <include>
-          <static>true</static>
-          <uri>model://apple_tree_2</uri>
-        </include>
-      </model>
-      <pose>-5 0 -0.239 0 0 0</pose>
-      <distribution>
-        <type>grid</type>
-        <rows>4</rows>
-        <cols>4</cols>
-        <step>4 4 0</step>
-      </distribution>
-    </population>
+    <!-- The orchard on the grid that the harvest trees continue: four tree variants, each picked at random and turned
+         by a random angle about its trunk. Every variant stays within 0.48 m of its trunk. -->
+    <include>
+      <name>orchard_tree_1</name>
+      <uri>model://apple_tree_6</uri>
+      <pose>-11 -6 -0.239 0 0 2.814</pose>
+    </include>
+    <include>
+      <name>orchard_tree_2</name>
+      <uri>model://apple_tree_8</uri>
+      <pose>-11 -2 -0.239 0 0 0.948</pose>
+    </include>
+    <include>
+      <name>orchard_tree_3</name>
+      <uri>model://apple_tree_1</uri>
+      <pose>-11 2 -0.239 0 0 2.019</pose>
+    </include>
+    <include>
+      <name>orchard_tree_4</name>
+      <uri>model://apple_tree_1</uri>
+      <pose>-11 6 -0.239 0 0 -0.844</pose>
+    </include>
+    <include>
+      <name>orchard_tree_5</name>
+      <uri>model://apple_tree_1</uri>
+      <pose>-7 -6 -0.239 0 0 2.574</pose>
+    </include>
+    <include>
+      <name>orchard_tree_6</name>
+      <uri>model://apple_tree_5</uri>
+      <pose>-7 -2 -0.239 0 0 -2.906</pose>
+    </include>
+    <include>
+      <name>orchard_tree_7</name>
+      <uri>model://apple_tree_8</uri>
+      <pose>-7 2 -0.239 0 0 -0.514</pose>
+    </include>
+    <include>
+      <name>orchard_tree_8</name>
+      <uri>model://apple_tree_5</uri>
+      <pose>-7 6 -0.239 0 0 -2.572</pose>
+    </include>
+    <include>
+      <name>orchard_tree_9</name>
+      <uri>model://apple_tree_8</uri>
+      <pose>-3 -6 -0.239 0 0 -2.770</pose>
+    </include>
+    <include>
+      <name>orchard_tree_10</name>
+      <uri>model://apple_tree_1</uri>
+      <pose>-3 -2 -0.239 0 0 2.811</pose>
+    </include>
+    <include>
+      <name>orchard_tree_11</name>
+      <uri>model://apple_tree_1</uri>
+      <pose>-3 2 -0.239 0 0 0.484</pose>
+    </include>
+    <include>
+      <name>orchard_tree_12</name>
+      <uri>model://apple_tree_8</uri>
+      <pose>-3 6 -0.239 0 0 -2.830</pose>
+    </include>
+    <include>
+      <name>orchard_tree_13</name>
+      <uri>model://apple_tree_5</uri>
+      <pose>-1 -6 -0.239 0 0 -2.849</pose>
+    </include>
+    <include>
+      <name>orchard_tree_14</name>
+      <uri>model://apple_tree_5</uri>
+      <pose>-1 -2 -0.239 0 0 -1.322</pose>
+    </include>
+    <include>
+      <name>orchard_tree_15</name>
+      <uri>model://apple_tree_5</uri>
+      <pose>-1 2 -0.239 0 0 0.256</pose>
+    </include>
+    <include>
+      <name>orchard_tree_16</name>
+      <uri>model://apple_tree_6</uri>
+      <pose>-1 6 -0.239 0 0 0.379</pose>
+    </include>
+    <include>
+      <name>orchard_tree_17</name>
+      <uri>model://apple_tree_5</uri>
+      <pose>1 -6 -0.239 0 0 -2.494</pose>
+    </include>
+    <include>
+      <name>orchard_tree_18</name>
+      <uri>model://apple_tree_5</uri>
+      <pose>1 -2 -0.239 0 0 -0.802</pose>
+    </include>
+    <include>
+      <name>orchard_tree_19</name>
+      <uri>model://apple_tree_1</uri>
+      <pose>1 2 -0.239 0 0 0.404</pose>
+    </include>
+    <include>
+      <name>orchard_tree_20</name>
+      <uri>model://apple_tree_5</uri>
+      <pose>1 6 -0.239 0 0 -0.023</pose>
+    </include>
+    <include>
+      <name>orchard_tree_21</name>
+      <uri>model://apple_tree_8</uri>
+      <pose>3 -6 -0.239 0 0 1.742</pose>
+    </include>
+    <include>
+      <name>orchard_tree_22</name>
+      <uri>model://apple_tree_8</uri>
+      <pose>3 -2 -0.239 0 0 0.538</pose>
+    </include>
+    <include>
+      <name>orchard_tree_23</name>
+      <uri>model://apple_tree_8</uri>
+      <pose>3 2 -0.239 0 0 -0.870</pose>
+    </include>
+    <include>
+      <name>orchard_tree_24</name>
+      <uri>model://apple_tree_5</uri>
+      <pose>3 6 -0.239 0 0 1.850</pose>
+    </include>
+    <include>
+      <name>orchard_tree_25</name>
+      <uri>model://apple_tree_5</uri>
+      <pose>7 -6 -0.239 0 0 -2.627</pose>
+    </include>
+    <include>
+      <name>orchard_tree_26</name>
+      <uri>model://apple_tree_6</uri>
+      <pose>7 -2 -0.239 0 0 0.158</pose>
+    </include>
+    <include>
+      <name>orchard_tree_27</name>
+      <uri>model://apple_tree_6</uri>
+      <pose>7 2 -0.239 0 0 1.442</pose>
+    </include>
+    <include>
+      <name>orchard_tree_28</name>
+      <uri>model://apple_tree_6</uri>
+      <pose>7 6 -0.239 0 0 0.685</pose>
+    </include>
     <include>
       <uri>model://orchard_wall</uri>
       <name>wall1</name>
