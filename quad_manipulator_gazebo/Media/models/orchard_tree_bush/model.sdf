@@ -1,0 +1,2911 @@
+<sdf version="1.6">
+  <model name="orchard_tree_bush">
+    <static>true</static>
+    <link name="link">
+      <collision name="stem0_branch1">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Branch1</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem0_branch1">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Branch1</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.5 0.7 0.45</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Branch</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem0_branch2">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Branch2</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem0_branch2">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Branch2</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.5 0.7 0.45</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Branch</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem0_branch3">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Branch3</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem0_branch3">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Branch3</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.5 0.7 0.45</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Branch</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem0_leaf1">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Leaf1</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem0_leaf1">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Leaf1</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.5 0.7 0.45</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Leaf1</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem0_leaf2">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Leaf2</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem0_leaf2">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Leaf2</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.5 0.7 0.45</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Leaf2</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem0_leaf3">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Leaf3</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem0_leaf3">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Leaf3</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.5 0.7 0.45</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Leaf1</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem0_apple1">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple1</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem0_apple1">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple1</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem0_apple2">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple2</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem0_apple2">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple2</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem0_apple3">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple3</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem0_apple3">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple3</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem0_apple4">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple4</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem0_apple4">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple4</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem0_apple5">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple5</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem0_apple5">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple5</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem0_apple6">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple6</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem0_apple6">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple6</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem0_apple7">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple7</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem0_apple7">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple7</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem0_apple8">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple8</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem0_apple8">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple8</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem0_apple9">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple9</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem0_apple9">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple9</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem0_apple10">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple10</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem0_apple10">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple10</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem0_apple11">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple11</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem0_apple11">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple11</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem0_apple12">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple12</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem0_apple12">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple12</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem0_apple13">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple13</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem0_apple13">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple13</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem0_apple14">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple14</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem0_apple14">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple14</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem0_apple15">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple15</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem0_apple15">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple15</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem0_apple16">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple16</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem0_apple16">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple16</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem0_apple17">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple17</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem0_apple17">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple17</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem0_apple18">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple18</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem0_apple18">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple18</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem0_apple19">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple19</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem0_apple19">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple19</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem0_apple20">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple20</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem0_apple20">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple20</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem0_blossom1">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Blossom1</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="stem0_blossom2">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Blossom2</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="stem0_blossom3">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Blossom3</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="stem0_blossom4">
+        <pose>0.130 0.000 0 0 0 1.000</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Blossom4</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="stem1_branch1">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Branch1</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem1_branch1">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Branch1</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.5 0.7 0.45</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Branch</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem1_branch2">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Branch2</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem1_branch2">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Branch2</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.5 0.7 0.45</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Branch</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem1_branch3">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Branch3</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem1_branch3">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Branch3</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.5 0.7 0.45</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Branch</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem1_leaf1">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Leaf1</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem1_leaf1">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Leaf1</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.5 0.7 0.45</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Leaf1</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem1_leaf2">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Leaf2</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem1_leaf2">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Leaf2</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.5 0.7 0.45</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Leaf2</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem1_leaf3">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Leaf3</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem1_leaf3">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Leaf3</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.5 0.7 0.45</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Leaf1</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem1_apple1">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple1</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem1_apple1">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple1</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem1_apple2">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple2</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem1_apple2">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple2</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem1_apple3">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple3</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem1_apple3">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple3</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem1_apple4">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple4</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem1_apple4">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple4</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem1_apple5">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple5</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem1_apple5">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple5</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem1_apple6">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple6</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem1_apple6">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple6</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem1_apple7">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple7</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem1_apple7">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple7</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem1_apple8">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple8</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem1_apple8">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple8</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem1_apple9">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple9</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem1_apple9">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple9</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem1_apple10">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple10</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem1_apple10">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple10</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem1_apple11">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple11</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem1_apple11">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple11</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem1_apple12">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple12</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem1_apple12">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple12</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem1_apple13">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple13</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem1_apple13">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple13</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem1_apple14">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple14</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem1_apple14">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple14</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem1_apple15">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple15</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem1_apple15">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple15</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem1_apple16">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple16</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem1_apple16">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple16</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem1_apple17">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple17</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem1_apple17">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple17</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem1_apple18">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple18</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem1_apple18">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple18</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem1_apple19">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple19</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem1_apple19">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple19</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem1_apple20">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple20</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem1_apple20">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple20</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem1_blossom1">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Blossom1</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="stem1_blossom2">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Blossom2</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="stem1_blossom3">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Blossom3</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="stem1_blossom4">
+        <pose>-0.065 0.113 0 0 0 3.094</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Blossom4</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="stem2_branch1">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Branch1</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem2_branch1">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Branch1</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.5 0.7 0.45</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Branch</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem2_branch2">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Branch2</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem2_branch2">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Branch2</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.5 0.7 0.45</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Branch</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem2_branch3">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Branch3</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem2_branch3">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Branch3</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.5 0.7 0.45</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Branch</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem2_leaf1">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Leaf1</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem2_leaf1">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Leaf1</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.5 0.7 0.45</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Leaf1</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem2_leaf2">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Leaf2</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem2_leaf2">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Leaf2</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.5 0.7 0.45</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Leaf2</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem2_leaf3">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Leaf3</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem2_leaf3">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Leaf3</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.5 0.7 0.45</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Leaf1</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem2_apple1">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple1</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem2_apple1">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple1</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem2_apple2">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple2</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem2_apple2">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple2</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem2_apple3">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple3</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem2_apple3">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple3</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem2_apple4">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple4</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem2_apple4">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple4</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem2_apple5">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple5</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem2_apple5">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple5</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem2_apple6">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple6</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem2_apple6">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple6</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem2_apple7">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple7</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem2_apple7">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple7</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem2_apple8">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple8</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem2_apple8">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple8</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem2_apple9">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple9</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem2_apple9">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple9</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem2_apple10">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple10</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem2_apple10">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple10</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem2_apple11">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple11</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem2_apple11">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple11</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem2_apple12">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple12</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem2_apple12">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple12</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem2_apple13">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple13</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem2_apple13">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple13</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem2_apple14">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple14</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem2_apple14">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple14</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem2_apple15">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple15</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem2_apple15">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple15</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem2_apple16">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple16</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem2_apple16">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple16</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem2_apple17">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple17</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem2_apple17">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple17</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem2_apple18">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple18</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem2_apple18">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple18</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem2_apple19">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple19</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem2_apple19">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple19</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem2_apple20">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple20</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="stem2_apple20">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Apple20</name>
+            </submesh>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <script>
+            <uri>model://apple_tree_1/materials/scripts</uri>
+            <uri>model://apple_tree_1/materials/textures</uri>
+
+            <name>AppleTree/Apple</name>
+          </script>
+          <shader type='pixel'>
+            <normal_map>__default__</normal_map>
+          </shader>
+        </material>
+      </visual>
+      <collision name="stem2_blossom1">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Blossom1</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="stem2_blossom2">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Blossom2</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="stem2_blossom3">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Blossom3</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="stem2_blossom4">
+        <pose>-0.065 -0.113 0 0 0 5.189</pose>
+        <geometry>
+          <mesh>
+            <scale>0.75 0.75 0.8</scale>
+            <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+            <submesh>
+              <name>Blossom4</name>
+            </submesh>
+          </mesh>
+        </geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>
