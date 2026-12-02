@@ -1,0 +1,36 @@
+# The team harvest in apple_garden_ordered.world. The robots start between the tree columns at x = 7 and x = 11, in the
+# lanes between the trees and beyond the last one, and each harvests a tree of the x = 11 column from its east side.
+# Positions are in the earth frame.
+robots: [uav1, uav2, uav3, uav4]
+# Where the robots may fly. The trees are taller than the top, so robots go around them.
+lower: [8.0, -8.5, 0.8]
+upper: [15.0, 9.5, 2.2]
+# Tree trunks in and next to that space. The tree mesh is 0.47 m wide around its trunk.
+trees: [7.0, -6.0, 7.0, -2.0, 7.0, 2.0, 7.0, 6.0, 11.0, -6.0, 11.0, -2.0, 11.0, 2.0, 11.0, 6.0]
+# The margins also cover robots straying from their paths, by up to about 0.3 m when following one.
+tree_radius: 0.7
+# Rotor tips are 0.44 m from the centre of the robot.
+robot_radius: 0.5
+# Two rotor tips plus 0.3 m for each robot straying from its path.
+separation: 1.5
+ground_z: -0.24
+seed: 1
+max_iterations: 1000
+# Each robot climbs to its start, 1.5 m above where it took off, and flies to its goal, where it starts the harvest.
+# The work area is where it goes from there to pick its apple and drop it in the basket.
+uav1:
+  start: [9.0, -4.0, 1.55]
+  goal: [13.3, -2.033, 1.0]
+  work_area: [12.0, -2.13, 0.9, 11.73, -2.108, 0.41]
+uav2:
+  start: [9.0, 0.0, 1.55]
+  goal: [13.3, -6.033, 1.0]
+  work_area: [12.0, -6.13, 0.9, 11.73, -6.108, 0.41]
+uav3:
+  start: [9.0, 4.0, 1.55]
+  goal: [13.3, 5.967, 1.0]
+  work_area: [12.0, 5.87, 0.9, 11.73, 5.892, 0.41]
+uav4:
+  start: [9.0, 8.0, 1.55]
+  goal: [13.3, 1.967, 1.0]
+  work_area: [12.0, 1.87, 0.9, 11.73, 1.892, 0.41]
