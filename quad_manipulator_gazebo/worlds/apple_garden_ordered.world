@@ -54,7 +54,7 @@
     <include>
       <name>basket_1</name>
       <uri>model://basket</uri>
-      <pose>12.16 -6.143 -0.239 0 0 0</pose>
+      <pose>12.145 -6.046 -0.239 0 0 0</pose>
     </include>
     <include>
       <name>harvest_tree_2</name>
@@ -64,7 +64,7 @@
     <include>
       <name>basket_2</name>
       <uri>model://basket</uri>
-      <pose>12.16 -2.143 -0.239 0 0 0</pose>
+      <pose>12.160 -2.143 -0.239 0 0 0</pose>
     </include>
     <include>
       <name>harvest_tree_3</name>
@@ -74,7 +74,7 @@
     <include>
       <name>basket_3</name>
       <uri>model://basket</uri>
-      <pose>12.16 1.857 -0.239 0 0 0</pose>
+      <pose>12.364 2.022 -0.239 0 0 0</pose>
     </include>
     <include>
       <name>harvest_tree_4</name>
@@ -84,7 +84,7 @@
     <include>
       <name>basket_4</name>
       <uri>model://basket</uri>
-      <pose>12.16 5.857 -0.239 0 0 0</pose>
+      <pose>12.127 6.072 -0.239 0 0 0</pose>
     </include>
     <!-- The orchard on the grid that the harvest trees continue. Each column has the four tree variants in a random
          order, each turned by a random angle about its trunk. Every variant stays within 0.5 m of its trunk. -->

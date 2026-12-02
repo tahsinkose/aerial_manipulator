@@ -18,7 +18,7 @@
         <self_collide>0</self_collide>
         <enable_wind>0</enable_wind>
         <kinematic>0</kinematic>
-        <pose frame=''>0.0375 -0.1 0.245 0 -0 0</pose>
+        <pose frame=''>0.0055 0.1150 0.2690 0 -0 0</pose>
         <gravity>1</gravity>
         <visual name='apple'>
           <geometry>
@@ -404,6 +404,27 @@
             </friction>
           </surface>
         </collision-->
+        <visual name='apple2'>
+          <geometry>
+            <mesh>
+              <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+              <submesh>
+                <name>Apple2</name>
+              </submesh>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>1 1 1 1</diffuse>
+            <script>
+              <uri>model://apple_tree_1/materials/scripts</uri>
+              <uri>model://apple_tree_1/materials/textures</uri>
+              <name>AppleTree/Apple</name>
+            </script>
+            <shader type='pixel'>
+              <normal_map>__default__</normal_map>
+            </shader>
+          </material>
+        </visual>
         <!--collision name='apple3'>
           <geometry>
             <mesh>
@@ -450,6 +471,27 @@
             </friction>
           </surface>
         </collision-->
+        <visual name='apple4'>
+          <geometry>
+            <mesh>
+              <uri>model://apple_tree_1/meshes/apple_tree.dae</uri>
+              <submesh>
+                <name>Apple4</name>
+              </submesh>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>1 1 1 1</diffuse>
+            <script>
+              <uri>model://apple_tree_1/materials/scripts</uri>
+              <uri>model://apple_tree_1/materials/textures</uri>
+              <name>AppleTree/Apple</name>
+            </script>
+            <shader type='pixel'>
+              <normal_map>__default__</normal_map>
+            </shader>
+          </material>
+        </visual>
         <!--collision name='apple5'>
           <geometry>
             <mesh>
