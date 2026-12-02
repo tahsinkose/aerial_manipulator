@@ -20,6 +20,10 @@ material AppleTree/Leaf1
   {
     pass
     {
+      // Leave out the transparent part of the texture, which is black, and show both sides.
+      alpha_rejection greater 128
+      cull_hardware none
+      cull_software none
       texture_unit
       {
         texture lef1.png
@@ -36,6 +40,10 @@ material AppleTree/Leaf2
   {
     pass
     {
+      // Leave out the transparent part of the texture, which is black, and show both sides.
+      alpha_rejection greater 128
+      cull_hardware none
+      cull_software none
       texture_unit
       {
         texture lef2.png
@@ -116,6 +124,10 @@ material AppleTree/Blossom1
   {
     pass
     {
+      // Leave out the transparent part of the texture, which is black, and show both sides.
+      alpha_rejection greater 128
+      cull_hardware none
+      cull_software none
       texture_unit
       {
         texture blo1.png
@@ -149,6 +161,10 @@ material AppleTree/Blossom3
   {
     pass
     {
+      // Leave out the transparent part of the texture, which is black, and show both sides.
+      alpha_rejection greater 128
+      cull_hardware none
+      cull_software none
       texture_unit
       {
         texture blo3.png
