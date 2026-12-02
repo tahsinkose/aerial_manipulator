@@ -1,7 +1,8 @@
 <?xml version="1.0"?>
 <launch>
-  <!-- Harvests one of the four harvest trees in the orchard. The other trees are at y = -6, 2 and 6. The robot, the apple
-       and the tree are placed relative to each other as in simple_harvest.test. -->
+  <!-- Harvests harvest_tree_2 in the orchard. The robot, the apple and the tree are placed relative to each other as in
+       simple_harvest.test. The other harvest trees, at y = -6, 2 and 6, hang their apple elsewhere; see harvest.launch for
+       where. -->
   <arg name="tree" default="harvest_tree_2"/>
   <arg name="tree_x" default="11.0"/>
   <arg name="tree_y" default="-2.0"/>

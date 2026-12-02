@@ -25,15 +25,15 @@
     <arg name="uav4_y" value="5.967"/>
     <arg name="yaw" value="3.14"/>
   </include>
-  <!-- Each robot harvests one apple of its tree, harvest_tree_1 to harvest_tree_4 at x = 11. The apple is placed relative
-       to its tree as in orchard_harvest.test. -->
+  <!-- Each robot harvests the real apple of its tree, harvest_tree_1 to harvest_tree_4 at x = 11, where the
+       harvest_apple_tree models hang it. -->
   <group ns="uav1">
     <node name="apple_tracker" pkg="quad_manipulator_perception" type="apple_tracker.py" output="screen"/>
     <node name="harvest" pkg="quad_manipulator_control" type="harvest" output="screen">
       <param name="apple_name" value="harvest_tree_1::apple::link"/>
-      <param name="apple_x" value="11.037"/>
-      <param name="apple_y" value="-6.108"/>
-      <param name="apple_z" value="0.274"/>
+      <param name="apple_x" value="11.022"/>
+      <param name="apple_y" value="-6.011"/>
+      <param name="apple_z" value="0.303"/>
       <param name="yaw" value="3.14"/>
     </node>
   </group>
@@ -51,9 +51,9 @@
     <node name="apple_tracker" pkg="quad_manipulator_perception" type="apple_tracker.py" output="screen"/>
     <node name="harvest" pkg="quad_manipulator_control" type="harvest" output="screen">
       <param name="apple_name" value="harvest_tree_3::apple::link"/>
-      <param name="apple_x" value="11.037"/>
-      <param name="apple_y" value="1.892"/>
-      <param name="apple_z" value="0.274"/>
+      <param name="apple_x" value="11.241"/>
+      <param name="apple_y" value="2.057"/>
+      <param name="apple_z" value="1.003"/>
       <param name="yaw" value="3.14"/>
     </node>
   </group>
@@ -61,9 +61,9 @@
     <node name="apple_tracker" pkg="quad_manipulator_perception" type="apple_tracker.py" output="screen"/>
     <node name="harvest" pkg="quad_manipulator_control" type="harvest" output="screen">
       <param name="apple_name" value="harvest_tree_4::apple::link"/>
-      <param name="apple_x" value="11.037"/>
-      <param name="apple_y" value="5.892"/>
-      <param name="apple_z" value="0.274"/>
+      <param name="apple_x" value="11.004"/>
+      <param name="apple_y" value="6.107"/>
+      <param name="apple_z" value="0.298"/>
       <param name="yaw" value="3.14"/>
     </node>
   </group>
