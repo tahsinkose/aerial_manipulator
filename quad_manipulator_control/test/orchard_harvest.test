@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- Harvests one of the four harvest trees in the orchard. The other trees are at y = -6, 2 and 6. The robot, the apple
+       and the tree are placed relative to each other as in simple_harvest.test. -->
+  <arg name="tree" default="harvest_tree_2"/>
+  <arg name="tree_x" default="11.0"/>
+  <arg name="tree_y" default="-2.0"/>
+
+  <include file="$(find quad_manipulator_gazebo)/launch/internal/sim.launch">
+    <arg name="world" value="$(find quad_manipulator_gazebo)/worlds/apple_garden_ordered.world"/>
+    <arg name="use_plot_juggler" value="false"/>
+  </include>
+  <group ns="uav1">
+      <include file="$(find quad_manipulator_gazebo)/launch/internal/bringup.launch" >
+          <arg name="tf_prefix" value="uav1" />
+          <arg name="x" value="$(eval arg('tree_x') + 2.3)" />
+          <arg name="y" value="$(eval arg('tree_y') - 0.033)" />
+          <arg name="yaw" value="3.14" />
+      </include>
+      <node name="apple_tracker" pkg="quad_manipulator_perception" type="apple_tracker.py" output="screen"/>
+      <node name="grasp_error_tracker" pkg="quad_manipulator_gazebo" type="grasp_error_tracker.py" output="screen">
+        <param name="apple_link" value="$(arg tree)::apple::link"/>
+      </node>
+      <test test-name="test_orchard_harvest" pkg="quad_manipulator_control" type="test_simple_harvest" time-limit="360.0">
+        <param name="apple_name" value="$(arg tree)::apple::link"/>
+        <param name="apple_x" value="$(eval arg('tree_x') + 0.037)"/>
+        <param name="apple_y" value="$(eval arg('tree_y') - 0.108)"/>
+        <param name="apple_z" value="0.274"/>
+      </test>
+  </group>
+</launch>

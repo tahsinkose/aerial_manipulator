@@ -12,9 +12,9 @@
 #include <string>
 
 namespace {
-// Centre of the apple, which is about 3 cm above the origin of its link.
-const Eigen::Affine3d earth_T_apple(Eigen::Translation3d(Eigen::Vector3d(7.737, -0.075, 0.274)));
-// Part of the apple's collision name in Gazebo. Collisions of the tree itself do not contain this.
+// Default centre of the apple, which is about 3 cm above the origin of its link.
+const Eigen::Vector3d kApplePosition(7.737, -0.075, 0.274);
+// Default part of the apple's collision name in Gazebo. Collisions of the tree itself do not contain this.
 constexpr const char *kAppleName = "apple::link";
 // The robot faces the apple along earth -x.
 constexpr double kYaw = 3.14;
@@ -35,6 +35,14 @@ TEST(QuadManipulatorTest, SimpleHarvest) {
       };
   const ros::Subscriber grasping_sub = nh.subscribe<FakeGraspingEvent>("fake_grasping_status", 10, grasping_cb);
 
+  const ros::NodeHandle private_nh("~");
+  const std::string apple_name = private_nh.param<std::string>("apple_name", kAppleName);
+  const Eigen::Vector3d apple_position(private_nh.param("apple_x", kApplePosition.x()),
+                                       private_nh.param("apple_y", kApplePosition.y()),
+                                       private_nh.param("apple_z", kApplePosition.z()));
+  ROS_INFO("Target apple: %s at (%.3f, %.3f, %.3f)", apple_name.c_str(), apple_position.x(), apple_position.y(),
+           apple_position.z());
+
   QuadManipulator quad_manip;
   // 1 - Connect
   ROS_INFO("Connecting...");
@@ -47,7 +55,7 @@ TEST(QuadManipulatorTest, SimpleHarvest) {
   // from there.
   geometry_msgs::PointStamped apple_in_earth;
   apple_in_earth.header.frame_id = "earth";
-  tf::pointEigenToMsg(earth_T_apple.translation(), apple_in_earth.point);
+  tf::pointEigenToMsg(apple_position, apple_in_earth.point);
   const geometry_msgs::PoseStamped standoff_pose = quad_manip.get_standoff_pose(apple_in_earth, kYaw);
   ROS_INFO("Standoff pose: %s", ToString(standoff_pose).c_str());
   quad_manip.move_base(standoff_pose, 0.05);
@@ -57,7 +65,7 @@ TEST(QuadManipulatorTest, SimpleHarvest) {
   ASSERT_TRUE(quad_manip.pick_with_camera(standoff_pose));
   // The arm and gripper can move as commanded without grasping anything, so check that the apple is still held.
   ros::spinOnce();
-  ASSERT_NE(held_object.find(kAppleName), std::string::npos)
+  ASSERT_NE(held_object.find(apple_name), std::string::npos)
       << "Robot could not grasp the apple! Held object: " << (held_object.empty() ? "none" : held_object);
   // 5- Dispose apple.
   ROS_INFO("Dispose Apple...");

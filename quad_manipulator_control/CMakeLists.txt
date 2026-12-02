@@ -57,6 +57,7 @@ if(CATKIN_ENABLE_TESTING)
   add_rostest_gtest(test_simple_harvest test/simple_harvest.test
     src/test/simple_harvest.cpp)
   target_link_libraries(test_simple_harvest quad_manipulator ${catkin_LIBRARIES})
+  add_rostest(test/orchard_harvest.test DEPENDENCIES test_simple_harvest)
 endif()
 
 install(
