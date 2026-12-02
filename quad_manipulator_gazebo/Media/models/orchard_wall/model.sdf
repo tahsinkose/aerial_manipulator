@@ -27,16 +27,8 @@
           </box>
         </geometry>
         <material>
-          <script>
-            <uri>model://grey_wall/materials/scripts</uri>
-            <uri>model://grey_wall/materials/textures</uri>
-            <name>vrc/grey_wall</name>
-          </script>
-          <shader type='pixel'>
-            <normal_map>__default__</normal_map>
-          </shader>
-          <ambient>1 1 1 1</ambient>
-          <diffuse>1 1 1 1</diffuse>
+          <ambient>0.6 0.6 0.6 1</ambient>
+          <diffuse>0.6 0.6 0.6 1</diffuse>
           <specular>0 0 0 1</specular>
           <emissive>0 0 0 1</emissive>
         </material>
