@@ -30,9 +30,10 @@
 #include <quad_manipulator_control/visual_servo.h>
 
 class QuadManipulator {
- static constexpr double kDefaultTakeoffAltitude = 1.5;  // in meters.
- static constexpr double kReturnAltitude = 0.8;          // in meters.
  public:
+  static constexpr double kDefaultTakeoffAltitude = 1.5;  // in meters.
+  static constexpr double kReturnAltitude = 0.8;          // in meters.
+
   QuadManipulator();
   ~QuadManipulator();
 
@@ -169,6 +170,20 @@ class QuadManipulator {
    * @returns True if the robot landed at the start and disarmed, false otherwise.
    */
   bool return_and_land(double altitude = kReturnAltitude);
+
+  /**
+   * @brief Flies through @p points in the earth frame, keeping the current heading. Setpoints are spaced along each
+   * segment so that the robot stays close to the straight line between the points, which a path planner relies on.
+   * @param points Points to fly through, in order.
+   * @returns True if the robot reached the last point, false otherwise.
+   */
+  bool follow_path(const std::vector<Eigen::Vector3d> &points);
+
+  /**
+   * @brief Lands where the robot is and disarms.
+   * @returns True if the robot landed and disarmed, false otherwise.
+   */
+  bool land_and_disarm();
 
   /**
    * @brief Opens the gripper to the limits.

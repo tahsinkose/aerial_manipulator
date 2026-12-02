@@ -45,8 +45,17 @@ std::string harvest(QuadManipulator &quad_manip, const HarvestTarget &target) {
   }
   // 2 - Takeoff
   ROS_INFO("Takeoff...");
-  if (!quad_manip.takeoff()) {
+  // Before following a path, hover until PX4's position estimate has settled after the climb, which moves it by up
+  // to 0.2 m.
+  constexpr double kSettleBeforePath = 10.0;
+  if (!quad_manip.takeoff(QuadManipulator::kDefaultTakeoffAltitude, target.path.empty() ? 0.0 : kSettleBeforePath)) {
     return "Could not take off";
+  }
+  if (!target.path.empty()) {
+    ROS_INFO("Follow the path...");
+    if (!quad_manip.follow_path(target.path)) {
+      return "Could not follow the path";
+    }
   }
   // 3- Move to where the approach starts. This only needs the approximate position of the apple, the camera is used
   // from there.
@@ -76,8 +85,14 @@ std::string harvest(QuadManipulator &quad_manip, const HarvestTarget &target) {
   }
   // 6- Return to the start and land, since PX4 lands where the robot is once setpoints stop.
   ROS_INFO("Return and land...");
-  if (!quad_manip.return_and_land()) {
-    return "Could not return to the start and land";
+  if (target.path.empty()) {
+    return quad_manip.return_and_land() ? "" : "Could not return to the start and land";
+  }
+  // Back to the end of the path, which is inside the space kept for this robot at its tree, and along the path in
+  // reverse.
+  if (!quad_manip.follow_path({target.path.back()}) ||
+      !quad_manip.follow_path({target.path.rbegin(), target.path.rend()}) || !quad_manip.land_and_disarm()) {
+    return "Could not return along the path and land";
   }
   return "";
 }

@@ -1077,13 +1077,51 @@ bool QuadManipulator::return_and_land(double altitude) {
     ROS_ERROR("Failed to return to the start!");
     return false;
   }
+  return land_and_disarm();
+}
+
+bool QuadManipulator::land_and_disarm() {
   if (!land()) {
-    ROS_ERROR("Failed to land at the start!");
+    ROS_ERROR("Failed to land!");
     return false;
   }
   if (!wait_for_armed(false)) {
     ROS_ERROR("Failed to disarm after landing!");
     return false;
+  }
+  return true;
+}
+
+bool QuadManipulator::follow_path(const std::vector<Eigen::Vector3d> &points) {
+  // A setpoint further ahead than this makes PX4 cut corners and overshoot.
+  constexpr double kSpacing = 0.3;
+  // Move on to the next setpoint before reaching this one, so that the robot keeps moving.
+  constexpr double kPassingTolerance = 0.25;
+  constexpr double kFinalTolerance = 0.1;
+  constexpr double kFinalSettling = 2.0;
+  if (points.empty()) {
+    return true;
+  }
+  geometry_msgs::PoseStamped setpoint;
+  setpoint.header.frame_id = kEarthFrame;
+  setpoint.pose.orientation = local_pose_.pose.orientation;
+  auto go = [this, &setpoint](const Eigen::Vector3d &point, double tolerance, double settling) {
+    tf::pointEigenToMsg(point, setpoint.pose.position);
+    return move_base(setpoint, tolerance, settling);
+  };
+  if (!go(points.front(), kFinalTolerance, 0.0)) {
+    return false;
+  }
+  for (size_t k = 1; k < points.size(); ++k) {
+    const Eigen::Vector3d segment = points[k] - points[k - 1];
+    const int steps = std::max(1, static_cast<int>(std::ceil(segment.norm() / kSpacing)));
+    for (int step = 1; step <= steps; ++step) {
+      const bool last = k + 1 == points.size() && step == steps;
+      if (!go(points[k - 1] + segment * (static_cast<double>(step) / steps), last ? kFinalTolerance : kPassingTolerance,
+              last ? kFinalSettling : 0.0)) {
+        return false;
+      }
+    }
   }
   return true;
 }
