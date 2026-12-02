@@ -40,7 +40,7 @@
           </material>
           <pose frame=''>0 0 0 0 -0 0</pose>
           <transparency>0</transparency>
-          <cast_shadows>1</cast_shadows>
+          <cast_shadows>0</cast_shadows>
         </visual>
         <collision name='apple'>
           <laser_retro>0</laser_retro>
@@ -424,6 +424,7 @@
               <normal_map>__default__</normal_map>
             </shader>
           </material>
+          <cast_shadows>0</cast_shadows>
         </visual>
         <!--collision name='apple3'>
           <geometry>
@@ -491,6 +492,7 @@
               <normal_map>__default__</normal_map>
             </shader>
           </material>
+          <cast_shadows>0</cast_shadows>
         </visual>
         <!--collision name='apple5'>
           <geometry>
@@ -903,6 +905,7 @@
               <normal_map>__default__</normal_map>
             </shader>
           </material>
+          <cast_shadows>0</cast_shadows>
         </visual>
         <!--collision name='blossom2'>
           <geometry>
@@ -947,6 +950,7 @@
               <normal_map>__default__</normal_map>
             </shader>
           </material>
+          <cast_shadows>0</cast_shadows>
         </visual>
         <!--collision name='blossom3'>
           <geometry>
@@ -991,6 +995,7 @@
               <normal_map>__default__</normal_map>
             </shader>
           </material>
+          <cast_shadows>0</cast_shadows>
         </visual>
         <!--collision name='blossom4'>
           <geometry>
@@ -1035,6 +1040,7 @@
               <normal_map>__default__</normal_map>
             </shader>
           </material>
+          <cast_shadows>0</cast_shadows>
         </visual>
         <visual name='fruit0'>
           <pose>0.164 -0.263 1.686 -0.37 -0.12 1.57</pose>
@@ -1051,6 +1057,7 @@
               <name>Apple</name>
             </script>
           </material>
+          <cast_shadows>0</cast_shadows>
         </visual>
         <visual name='fruit1'>
           <pose>-0.025 -0.272 1.858 0.32 -0.43 0.24</pose>
@@ -1067,6 +1074,7 @@
               <name>Apple</name>
             </script>
           </material>
+          <cast_shadows>0</cast_shadows>
         </visual>
         <visual name='fruit2'>
           <pose>0.012 -0.327 1.688 -0.02 -0.13 -1.45</pose>
@@ -1083,6 +1091,7 @@
               <name>Apple</name>
             </script>
           </material>
+          <cast_shadows>0</cast_shadows>
         </visual>
         <visual name='fruit3'>
           <pose>0.088 -0.279 1.825 -0.23 0.20 -2.73</pose>
@@ -1099,6 +1108,7 @@
               <name>Apple</name>
             </script>
           </material>
+          <cast_shadows>0</cast_shadows>
         </visual>
         <visual name='fruit4'>
           <pose>0.281 -0.051 1.676 -0.04 0.21 2.01</pose>
@@ -1115,6 +1125,7 @@
               <name>Apple</name>
             </script>
           </material>
+          <cast_shadows>0</cast_shadows>
         </visual>
         <visual name='fruit5'>
           <pose>0.218 -0.234 1.751 -0.20 0.20 -0.25</pose>
@@ -1131,6 +1142,7 @@
               <name>Apple</name>
             </script>
           </material>
+          <cast_shadows>0</cast_shadows>
         </visual>
         <visual name='fruit6'>
           <pose>-0.323 -0.079 1.645 -0.45 -0.25 -0.63</pose>
@@ -1147,6 +1159,7 @@
               <name>Apple</name>
             </script>
           </material>
+          <cast_shadows>0</cast_shadows>
         </visual>
         <visual name='fruit7'>
           <pose>-0.096 0.322 1.782 -0.15 -0.12 0.68</pose>
@@ -1163,6 +1176,7 @@
               <name>Apple</name>
             </script>
           </material>
+          <cast_shadows>0</cast_shadows>
         </visual>
         <visual name='fruit8'>
           <pose>-0.233 0.038 1.799 0.24 0.26 2.99</pose>
@@ -1179,6 +1193,7 @@
               <name>Apple</name>
             </script>
           </material>
+          <cast_shadows>0</cast_shadows>
         </visual>
         <visual name='fruit9'>
           <pose>-0.271 0.187 1.860 -0.43 0.19 3.02</pose>
@@ -1195,6 +1210,7 @@
               <name>Apple</name>
             </script>
           </material>
+          <cast_shadows>0</cast_shadows>
         </visual>
         <visual name='fruit10'>
           <pose>-0.051 0.267 1.718 0.23 0.40 -1.48</pose>
@@ -1211,6 +1227,7 @@
               <name>Apple</name>
             </script>
           </material>
+          <cast_shadows>0</cast_shadows>
         </visual>
         <visual name='fruit11'>
           <pose>-0.253 0.201 1.955 0.48 0.28 1.37</pose>
@@ -1227,6 +1244,7 @@
               <name>Apple</name>
             </script>
           </material>
+          <cast_shadows>0</cast_shadows>
         </visual>
         <visual name='fruit12'>
           <pose>-0.065 0.246 1.746 0.24 0.05 -0.39</pose>
@@ -1243,6 +1261,7 @@
               <name>Apple</name>
             </script>
           </material>
+          <cast_shadows>0</cast_shadows>
         </visual>
         <visual name='fruit13'>
           <pose>-0.258 0.155 1.868 0.06 0.48 2.57</pose>
@@ -1259,6 +1278,7 @@
               <name>Apple</name>
             </script>
           </material>
+          <cast_shadows>0</cast_shadows>
         </visual>
         <self_collide>0</self_collide>
         <enable_wind>0</enable_wind>

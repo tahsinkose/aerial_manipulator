@@ -107,6 +107,7 @@
             <normal_map>__default__</normal_map>
           </shader>
         </material>
+        <cast_shadows>0</cast_shadows>
       </visual>
       <collision name="stem0_blossom2">
         <pose>0.000 0.000 0 0 0 0.000</pose>
@@ -143,6 +144,7 @@
             <normal_map>__default__</normal_map>
           </shader>
         </material>
+        <cast_shadows>0</cast_shadows>
       </visual>
       <visual name="apple0">
         <pose>-0.075 0.187 2.525 0.36 0.08 -2.80</pose>
@@ -159,6 +161,7 @@
             <name>Apple</name>
           </script>
         </material>
+        <cast_shadows>0</cast_shadows>
       </visual>
       <visual name="apple1">
         <pose>-0.192 -0.134 2.234 -0.18 -0.34 -1.44</pose>
@@ -175,6 +178,7 @@
             <name>Apple</name>
           </script>
         </material>
+        <cast_shadows>0</cast_shadows>
       </visual>
       <visual name="apple2">
         <pose>0.055 0.112 1.998 -0.09 0.24 1.36</pose>
@@ -191,6 +195,7 @@
             <name>Apple</name>
           </script>
         </material>
+        <cast_shadows>0</cast_shadows>
       </visual>
       <visual name="apple3">
         <pose>-0.108 0.091 1.232 -0.06 -0.09 0.34</pose>
@@ -207,6 +212,7 @@
             <name>Apple</name>
           </script>
         </material>
+        <cast_shadows>0</cast_shadows>
       </visual>
       <visual name="apple4">
         <pose>-0.117 -0.211 0.916 0.44 0.08 -0.18</pose>
@@ -223,6 +229,7 @@
             <name>Apple</name>
           </script>
         </material>
+        <cast_shadows>0</cast_shadows>
       </visual>
       <visual name="apple5">
         <pose>0.113 -0.188 1.361 0.07 0.16 -2.27</pose>
@@ -239,6 +246,7 @@
             <name>Apple</name>
           </script>
         </material>
+        <cast_shadows>0</cast_shadows>
       </visual>
       <visual name="apple6">
         <pose>0.025 0.153 2.100 0.15 0.31 1.27</pose>
@@ -255,6 +263,7 @@
             <name>Apple</name>
           </script>
         </material>
+        <cast_shadows>0</cast_shadows>
       </visual>
       <visual name="apple7">
         <pose>-0.027 0.123 1.975 0.11 0.35 -0.40</pose>
@@ -271,6 +280,7 @@
             <name>Apple</name>
           </script>
         </material>
+        <cast_shadows>0</cast_shadows>
       </visual>
       <visual name="apple8">
         <pose>0.112 0.254 2.861 0.20 -0.48 1.01</pose>
@@ -287,6 +297,7 @@
             <name>Apple</name>
           </script>
         </material>
+        <cast_shadows>0</cast_shadows>
       </visual>
       <visual name="apple9">
         <pose>-0.246 0.154 2.037 0.43 -0.07 -0.16</pose>
@@ -303,6 +314,7 @@
             <name>Apple</name>
           </script>
         </material>
+        <cast_shadows>0</cast_shadows>
       </visual>
     </link>
   </model>
