@@ -4,6 +4,17 @@
   <include file="$(find quad_manipulator_gazebo)/launch/internal/sim.launch">
     <arg name="world" value="$(arg world)"/>
   </include>
-  <include file="$(find quad_manipulator_gazebo)/launch/internal/spawn_drones.launch"/>
+  <!-- Each robot starts in front of its tree and faces it, as in simple_harvest.test. -->
+  <include file="$(find quad_manipulator_gazebo)/launch/internal/spawn_drones.launch">
+    <arg name="uav1_x" value="13.3"/>
+    <arg name="uav1_y" value="-6.033"/>
+    <arg name="uav2_x" value="13.3"/>
+    <arg name="uav2_y" value="-2.033"/>
+    <arg name="uav3_x" value="13.3"/>
+    <arg name="uav3_y" value="1.967"/>
+    <arg name="uav4_x" value="13.3"/>
+    <arg name="uav4_y" value="5.967"/>
+    <arg name="yaw" value="3.14"/>
+  </include>
   <include file="$(find quad_manipulator_perception)/launch/fruit_detection.launch"/>
 </launch>
