@@ -31,7 +31,7 @@ add_compile_options(
   -Werror
   -pedantic
 )
-add_library(quad_manipulator src/quad_manipulator.cpp src/utils.cpp src/visual_servo.cpp)
+add_library(quad_manipulator src/quad_manipulator.cpp src/utils.cpp src/visual_servo.cpp src/harvest.cpp)
 target_link_libraries(quad_manipulator ${catkin_LIBRARIES})
 
 add_executable(batch_test_reco_orchard src/batch_test_reco_orchard.cpp)
