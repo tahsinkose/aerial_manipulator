@@ -44,6 +44,48 @@
     <include>
       <uri>model://sun</uri>
     </include>
+    <!-- Trees to harvest, one for each robot, and the baskets for their apples. These trees can't be in a population or
+         static, since their apples couldn't be picked. Each tree and its basket are placed as in simple_harvest.world. -->
+    <include>
+      <name>harvest_tree_1</name>
+      <uri>model://apple_tree</uri>
+      <pose>11 -6 0 0 0 0</pose>
+    </include>
+    <include>
+      <name>basket_1</name>
+      <uri>model://basket</uri>
+      <pose>12.16 -6.143 -0.239 0 0 0</pose>
+    </include>
+    <include>
+      <name>harvest_tree_2</name>
+      <uri>model://apple_tree</uri>
+      <pose>11 -2 0 0 0 0</pose>
+    </include>
+    <include>
+      <name>basket_2</name>
+      <uri>model://basket</uri>
+      <pose>12.16 -2.143 -0.239 0 0 0</pose>
+    </include>
+    <include>
+      <name>harvest_tree_3</name>
+      <uri>model://apple_tree</uri>
+      <pose>11 2 0 0 0 0</pose>
+    </include>
+    <include>
+      <name>basket_3</name>
+      <uri>model://basket</uri>
+      <pose>12.16 1.857 -0.239 0 0 0</pose>
+    </include>
+    <include>
+      <name>harvest_tree_4</name>
+      <uri>model://apple_tree</uri>
+      <pose>11 6 0 0 0 0</pose>
+    </include>
+    <include>
+      <name>basket_4</name>
+      <uri>model://basket</uri>
+      <pose>12.16 5.857 -0.239 0 0 0</pose>
+    </include>
     <population name="orchard1">
       <model name="apple_tree">
         <include>
@@ -51,11 +93,11 @@
           <uri>model://apple_tree</uri>
         </include>
       </model>
-      <pose>5 0 0 0 0 0</pose>
+      <pose>3 0 0 0 0 0</pose>
       <distribution>
         <type>grid</type>
         <rows>4</rows>
-        <cols>4</cols>
+        <cols>3</cols>
         <step>4 4 0</step>
       </distribution>
     </population>
