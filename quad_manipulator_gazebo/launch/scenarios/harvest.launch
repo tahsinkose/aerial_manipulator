@@ -3,6 +3,7 @@
   <arg name="world" value="$(find quad_manipulator_gazebo)/worlds/apple_garden_ordered.world" />
   <include file="$(find quad_manipulator_gazebo)/launch/internal/sim.launch">
     <arg name="world" value="$(arg world)"/>
+    <arg name="use_plot_juggler" value="false"/>
   </include>
   <!-- Each robot starts in front of its tree and faces it, as in simple_harvest.test. -->
   <include file="$(find quad_manipulator_gazebo)/launch/internal/spawn_drones.launch">
@@ -16,5 +17,46 @@
     <arg name="uav4_y" value="5.967"/>
     <arg name="yaw" value="3.14"/>
   </include>
-  <include file="$(find quad_manipulator_perception)/launch/fruit_detection.launch"/>
+  <!-- Each robot harvests one apple of its tree, harvest_tree_1 to harvest_tree_4 at x = 11. The apple is placed relative
+       to its tree as in orchard_harvest.test. -->
+  <group ns="uav1">
+    <node name="apple_tracker" pkg="quad_manipulator_perception" type="apple_tracker.py" output="screen"/>
+    <node name="harvest" pkg="quad_manipulator_control" type="harvest" output="screen">
+      <param name="apple_name" value="harvest_tree_1::apple::link"/>
+      <param name="apple_x" value="11.037"/>
+      <param name="apple_y" value="-6.108"/>
+      <param name="apple_z" value="0.274"/>
+      <param name="yaw" value="3.14"/>
+    </node>
+  </group>
+  <group ns="uav2">
+    <node name="apple_tracker" pkg="quad_manipulator_perception" type="apple_tracker.py" output="screen"/>
+    <node name="harvest" pkg="quad_manipulator_control" type="harvest" output="screen">
+      <param name="apple_name" value="harvest_tree_2::apple::link"/>
+      <param name="apple_x" value="11.037"/>
+      <param name="apple_y" value="-2.108"/>
+      <param name="apple_z" value="0.274"/>
+      <param name="yaw" value="3.14"/>
+    </node>
+  </group>
+  <group ns="uav3">
+    <node name="apple_tracker" pkg="quad_manipulator_perception" type="apple_tracker.py" output="screen"/>
+    <node name="harvest" pkg="quad_manipulator_control" type="harvest" output="screen">
+      <param name="apple_name" value="harvest_tree_3::apple::link"/>
+      <param name="apple_x" value="11.037"/>
+      <param name="apple_y" value="1.892"/>
+      <param name="apple_z" value="0.274"/>
+      <param name="yaw" value="3.14"/>
+    </node>
+  </group>
+  <group ns="uav4">
+    <node name="apple_tracker" pkg="quad_manipulator_perception" type="apple_tracker.py" output="screen"/>
+    <node name="harvest" pkg="quad_manipulator_control" type="harvest" output="screen">
+      <param name="apple_name" value="harvest_tree_4::apple::link"/>
+      <param name="apple_x" value="11.037"/>
+      <param name="apple_y" value="5.892"/>
+      <param name="apple_z" value="0.274"/>
+      <param name="yaw" value="3.14"/>
+    </node>
+  </group>
 </launch>
