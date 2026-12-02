@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- Places the overview camera for recording videos. The default pose looks along -x at the four harvest trees of
+       apple_garden_ordered.world, with the robots' starting points and baskets in view. -->
+  <arg name="x" default="21.5"/>
+  <arg name="y" default="0.0"/>
+  <arg name="z" default="4.0"/>
+  <arg name="pitch" default="0.33"/>
+  <arg name="yaw" default="3.1416"/>
+  <node name="overview_camera_spawn" pkg="gazebo_ros" type="spawn_model" output="screen"
+        args="-sdf -file $(find quad_manipulator_gazebo)/Media/models/overview_camera/model.sdf -model overview_camera
+              -x $(arg x) -y $(arg y) -z $(arg z) -P $(arg pitch) -Y $(arg yaw)"/>
+</launch>
