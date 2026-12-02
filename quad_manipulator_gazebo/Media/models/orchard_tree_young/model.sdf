@@ -107,6 +107,7 @@
             <normal_map>__default__</normal_map>
           </shader>
         </material>
+        <cast_shadows>0</cast_shadows>
       </visual>
       <collision name="stem0_blossom2">
         <pose>0.000 0.000 0 0 0 0.000</pose>
@@ -143,6 +144,7 @@
             <normal_map>__default__</normal_map>
           </shader>
         </material>
+        <cast_shadows>0</cast_shadows>
       </visual>
       <visual name="apple0">
         <pose>0.064 -0.202 0.793 0.32 -0.46 0.83</pose>
@@ -159,6 +161,7 @@
             <name>Apple</name>
           </script>
         </material>
+        <cast_shadows>0</cast_shadows>
       </visual>
       <visual name="apple1">
         <pose>-0.024 0.170 0.499 0.11 -0.46 -0.43</pose>
@@ -175,6 +178,7 @@
             <name>Apple</name>
           </script>
         </material>
+        <cast_shadows>0</cast_shadows>
       </visual>
       <visual name="apple2">
         <pose>-0.072 -0.041 0.797 0.24 0.08 0.22</pose>
@@ -191,6 +195,7 @@
             <name>Apple</name>
           </script>
         </material>
+        <cast_shadows>0</cast_shadows>
       </visual>
       <visual name="apple3">
         <pose>0.124 -0.067 0.610 -0.27 0.37 1.78</pose>
@@ -207,6 +212,7 @@
             <name>Apple</name>
           </script>
         </material>
+        <cast_shadows>0</cast_shadows>
       </visual>
       <visual name="apple4">
         <pose>-0.089 -0.232 0.458 -0.02 0.15 2.70</pose>
@@ -223,6 +229,7 @@
             <name>Apple</name>
           </script>
         </material>
+        <cast_shadows>0</cast_shadows>
       </visual>
     </link>
   </model>

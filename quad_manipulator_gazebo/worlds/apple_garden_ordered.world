@@ -23,6 +23,8 @@
           <iters>500</iters>
           <sor>1.3</sor>
           <use_dynamic_moi_rescaling>0</use_dynamic_moi_rescaling>
+          <!-- Solve the drones, trees and baskets in parallel; each island keeps the same solver. -->
+          <island_threads>8</island_threads>
         </solver>
         <constraints>
           <cfm>0</cfm>
