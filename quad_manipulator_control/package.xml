@@ -24,6 +24,7 @@
   <depend>trajectory_msgs</depend>
   <depend>eigen_conversions</depend>
   <depend>quad_manipulator_msgs</depend>
+  <depend>std_srvs</depend>
 
   <exec_depend>controller_manager</exec_depend>
   <exec_depend>joint_state_controller</exec_depend>
