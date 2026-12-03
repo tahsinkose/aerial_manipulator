@@ -6,6 +6,7 @@ find_package(catkin REQUIRED COMPONENTS
   nav_msgs
   geometry_msgs
   visualization_msgs
+  std_msgs
   cmake_modules
 )
 find_package(Eigen3 REQUIRED)
@@ -37,6 +38,8 @@ add_library(${PROJECT_NAME} src/geometry.cpp src/orchard_world.cpp src/birrt_sta
 
 add_executable(team_planner src/team_planner_node.cpp)
 target_link_libraries(team_planner ${PROJECT_NAME} ${catkin_LIBRARIES})
+add_executable(tour_planner src/tour_planner_node.cpp)
+target_link_libraries(tour_planner ${PROJECT_NAME} ${catkin_LIBRARIES})
 
 if(CATKIN_ENABLE_TESTING)
   catkin_add_gtest(test_planning test/test_planning.cpp)
@@ -50,7 +53,7 @@ install(
   DESTINATION ${CATKIN_PACKAGE_INCLUDE_DESTINATION}
   FILES_MATCHING PATTERN "*.h"
 )
-install(TARGETS ${PROJECT_NAME} team_planner
+install(TARGETS ${PROJECT_NAME} team_planner tour_planner
   ARCHIVE DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
   LIBRARY DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
   RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
