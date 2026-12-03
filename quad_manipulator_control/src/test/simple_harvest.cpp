@@ -5,9 +5,8 @@
 #include <ros/ros.h>
 
 namespace {
-// Default target. The apple's centre is about 3 cm above the origin of its link, and its collision name in Gazebo
-// contains apple::link, unlike the collisions of the tree itself. The robot faces the apple along earth -x.
-const HarvestTarget kDefaultTarget{"apple::link", Eigen::Vector3d(7.737, -0.075, 0.274), 3.14};
+// Default target: the apple_tree of simple_harvest.world, worked from its +x side, so the robot faces along earth -x.
+const HarvestTarget kDefaultTarget{Eigen::Vector2d(7.7, 0.033), 3.14};
 }  // namespace
 
 TEST(QuadManipulatorTest, SimpleHarvest) {

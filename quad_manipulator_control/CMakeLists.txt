@@ -15,6 +15,7 @@ find_package(catkin REQUIRED COMPONENTS
   eigen_conversions
   quad_manipulator_msgs
   kdl_parser
+  std_srvs
 )
 
 catkin_package()
@@ -50,6 +51,8 @@ if(CATKIN_ENABLE_TESTING)
   find_package(rostest REQUIRED)
   catkin_add_gtest(test_visual_servo src/test/visual_servo.cpp)
   target_link_libraries(test_visual_servo quad_manipulator ${catkin_LIBRARIES})
+  catkin_add_gtest(test_choose_apple src/test/choose_apple.cpp)
+  target_link_libraries(test_choose_apple quad_manipulator ${catkin_LIBRARIES})
   add_rostest_gtest(test_simple_pick_fly_dispose test/simple_pick_fly_dispose.test
     src/test/simple_pick_fly_dispose.cpp)
   target_link_libraries(test_simple_pick_fly_dispose quad_manipulator ${catkin_LIBRARIES})

@@ -17,20 +17,23 @@ ground_z: -0.24
 seed: 1
 max_iterations: 1000
 # Each robot climbs to its start, 1.5 m above where it took off, and flies to its goal, where it starts the harvest.
-# The work area is where it goes from there to pick its apple and drop it in the basket.
+# The work area is where it goes from there: along part of an orbit around its tree, 1 m from the trunk at 0.8 m, that
+# sweeps 1 rad (orbit_sweep in team_harvest.launch) to find the apples, back to the middle of it, to where it starts
+# the approach to an apple at 0.41 to 1.15 m, depending on the apple's height, and to where it drops the apple in the
+# basket.
 uav1:
   start: [9.0, -4.0, 1.55]
   goal: [13.3, -2.033, 1.0]
-  work_area: [12.0, -2.130, 0.9, 11.733, -2.107, 0.408]
+  work_area: [11.878, -2.479, 0.800, 12.000, -2.000, 0.800, 11.878, -1.521, 0.800, 12.000, -2.000, 0.800, 11.730, -2.000, 0.410, 11.730, -2.000, 1.150, 12.500, -2.000, 1.100]
 uav2:
   start: [9.0, 0.0, 1.55]
-  goal: [13.3, -5.936, 1.0]
-  work_area: [12.0, -6.033, 0.9, 11.718, -6.010, 0.437]
+  goal: [13.3, -6.033, 1.0]
+  work_area: [11.878, -6.479, 0.800, 12.000, -6.000, 0.800, 11.878, -5.521, 0.800, 12.000, -6.000, 0.800, 11.730, -6.000, 0.410, 11.730, -6.000, 1.150, 12.500, -6.000, 1.100]
 uav3:
   start: [9.0, 4.0, 1.55]
-  goal: [13.3, 6.182, 1.0]
-  work_area: [12.0, 6.085, 0.9, 11.700, 6.108, 0.432]
+  goal: [13.3, 5.967, 1.0]
+  work_area: [11.878, 5.521, 0.800, 12.000, 6.000, 0.800, 11.878, 6.479, 0.800, 12.000, 6.000, 0.800, 11.730, 6.000, 0.410, 11.730, 6.000, 1.150, 12.500, 6.000, 1.100]
 uav4:
   start: [9.0, 8.0, 1.55]
-  goal: [13.3, 2.132, 1.137]
-  work_area: [12.2, 2.035, 1.137, 11.937, 2.058, 1.137]
+  goal: [13.3, 1.967, 1.0]
+  work_area: [11.878, 1.521, 0.800, 12.000, 2.000, 0.800, 11.878, 2.479, 0.800, 12.000, 2.000, 0.800, 11.730, 2.000, 0.410, 11.730, 2.000, 1.150, 12.500, 2.000, 1.100]

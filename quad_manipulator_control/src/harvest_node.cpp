@@ -6,19 +6,24 @@
 
 #include <cmath>
 
-/* Harvests one apple, given by the private parameters apple_name, apple_x, apple_y, apple_z and yaw. If the private
- * parameter use_team_path is true, the robot flies the path published on team_path, such as by team_planner. */
+/* Harvests one apple from the tree given by the private parameters tree_x, tree_y and yaw, as described for
+ * read_harvest_target(). If the private parameter use_team_path is true, the robot flies the path published on
+ * team_path, such as by team_planner. */
 int main(int argc, char **argv) {
   ros::init(argc, argv, "harvest");
   ros::NodeHandle nh;
   const ros::NodeHandle private_nh("~");
-  for (const char *name : {"apple_name", "apple_x", "apple_y", "apple_z", "yaw"}) {
+  for (const char *name : {"tree_x", "tree_y", "yaw"}) {
     if (!private_nh.hasParam(name)) {
       ROS_FATAL("Missing the private parameter %s", name);
       return 1;
     }
   }
-  HarvestTarget target = read_harvest_target({"", Eigen::Vector3d::Constant(NAN), NAN});
+  if (private_nh.hasParam("basket_x") != private_nh.hasParam("basket_y")) {
+    ROS_FATAL("Give both basket_x and basket_y, or neither");
+    return 1;
+  }
+  HarvestTarget target = read_harvest_target({Eigen::Vector2d::Constant(NAN), NAN});
   if (private_nh.param("use_team_path", false)) {
     const auto path = ros::topic::waitForMessage<nav_msgs::Path>("team_path", nh, ros::Duration(60));
     if (!path || path->poses.empty()) {

@@ -1,15 +1,21 @@
 <?xml version="1.0"?>
 <launch>
-  <!-- Harvests harvest_tree_2 in the orchard. The robot, the apple and the tree are placed relative to each other as in
-       simple_harvest.test. The other harvest trees, at y = -6, 2 and 6, hang their apple elsewhere; see harvest.launch for
-       where. -->
+  <!-- Harvests an apple of harvest_tree_2 in the orchard, found with the camera, and drops it in basket_2. The robot
+       starts in front of the tree as in simple_harvest.test. -->
   <arg name="tree" default="harvest_tree_2"/>
   <arg name="tree_x" default="11.0"/>
   <arg name="tree_y" default="-2.0"/>
+  <arg name="basket_x" default="12.160"/>
+  <arg name="basket_y" default="-2.143"/>
+  <!-- Set gui and rviz to false to run without windows. -->
+  <arg name="gui" default="true"/>
+  <arg name="rviz" default="true"/>
 
   <include file="$(find quad_manipulator_gazebo)/launch/internal/sim.launch">
     <arg name="world" value="$(find quad_manipulator_gazebo)/worlds/apple_garden_ordered.world"/>
     <arg name="use_plot_juggler" value="false"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="rviz" value="$(arg rviz)"/>
   </include>
   <group ns="uav1">
       <include file="$(find quad_manipulator_gazebo)/launch/internal/bringup.launch" >
@@ -22,11 +28,11 @@
       <node name="grasp_error_tracker" pkg="quad_manipulator_gazebo" type="grasp_error_tracker.py" output="screen">
         <param name="apple_link" value="$(arg tree)::apple::link"/>
       </node>
-      <test test-name="test_orchard_harvest" pkg="quad_manipulator_control" type="test_simple_harvest" time-limit="360.0">
-        <param name="apple_name" value="$(arg tree)::apple::link"/>
-        <param name="apple_x" value="$(eval arg('tree_x') + 0.037)"/>
-        <param name="apple_y" value="$(eval arg('tree_y') - 0.108)"/>
-        <param name="apple_z" value="0.274"/>
+      <test test-name="test_orchard_harvest" pkg="quad_manipulator_control" type="test_simple_harvest" time-limit="420.0">
+        <param name="tree_x" value="$(arg tree_x)"/>
+        <param name="tree_y" value="$(arg tree_y)"/>
+        <param name="basket_x" value="$(arg basket_x)"/>
+        <param name="basket_y" value="$(arg basket_y)"/>
       </test>
   </group>
 </launch>
