@@ -20,8 +20,10 @@ Every apple it sees up to map_max_distance away is also added to a map in
 map_frame (earth by default). Sightings of the same apple are averaged, and
 apples seen in at least min_sightings images are published on
 apple_tracker/apples (geometry_msgs/PoseArray, latched) after each image
-that adds to the map. The service apple_tracker/clear_map (std_srvs/Empty)
-empties it.
+that adds to the map. They are also published as spheres, with the radius
+estimated from their outline, on apple_tracker/apple_map
+(quad_manipulator_msgs/AppleArray, latched). The service
+apple_tracker/clear_map (std_srvs/Empty) empties the map.
 """
 import copy
 
@@ -33,6 +35,7 @@ import tf2_geometry_msgs  # noqa: F401, registers PointStamped with tf2.
 import tf2_ros
 from cv_bridge import CvBridge
 from geometry_msgs.msg import Pose, PoseArray, PointStamped
+from quad_manipulator_msgs.msg import Apple, AppleArray
 from sensor_msgs.msg import CameraInfo, Image
 from std_srvs.srv import Empty, EmptyResponse
 
@@ -46,6 +49,16 @@ FIT_ITERATIONS = 15
 MAX_SPHERE_TO_PLANE_ERROR = 0.35
 # Depth change between neighbouring pixels that separates objects.
 DEPTH_EDGE = 0.01  # m
+# Share of an apple's pixels that lie inside its outline, for estimating the
+# radius robustly to stray pixels.
+OUTLINE_PERCENTILE = 98
+# Pixels of an apple's outline that the depth edges and the colour boundary
+# strip off its pixels, which are grown back by this much within the colour
+# mask to find its outline. Only pixels that the depth image puts within
+# OUTLINE_REACH times the expected radius of the centre are taken, so that a
+# background of a similar colour, such as soil, is left out.
+OUTLINE_GROWTH = 3
+OUTLINE_REACH = 2.0
 
 
 def fit_sphere(points, radius):
@@ -93,6 +106,22 @@ def fit_sphere(points, radius):
     return centre
 
 
+def outline_radius(u, v, centre, fx, fy, cx, cy):
+    """Estimates the radius of a sphere from the pixels (u, v) inside its
+    outline and its centre in the optical frame.
+
+    The camera, at the origin, sees the outline at the angle asin(radius /
+    distance) from the line of sight through the centre. That angle doesn't
+    depend on the depth of the pixels, which is unreliable at the outline.
+    """
+    rays = np.column_stack(((u - cx) / fx, (v - cy) / fy, np.ones(len(u))))
+    rays /= np.linalg.norm(rays, axis=1)[:, None]
+    distance = np.linalg.norm(centre)
+    cosines = np.clip(rays @ (centre / distance), -1.0, 1.0)
+    angle = np.percentile(np.arccos(cosines), OUTLINE_PERCENTILE)
+    return float(distance * np.sin(angle))
+
+
 class AppleDetector:
     """Finds apples in an image pair. It has no ROS dependencies."""
 
@@ -112,27 +141,47 @@ class AppleDetector:
 
     def detect(self, rgb, depth, fx, fy, cx, cy):
         """Returns the centres of the apples in the optical frame."""
+        return [centre for centre, _ in self.detect_spheres(
+            rgb, depth, fx, fy, cx, cy)]
+
+    def detect_spheres(self, rgb, depth, fx, fy, cx, cy):
+        """Returns the centre, in the optical frame, and the estimated radius
+        of each apple. The centre is fitted with the expected radius."""
         valid = np.isfinite(depth) & (depth > 0) & (depth < self.max_distance)
         # Separate the apple from objects behind or in front of it.
         filled = np.where(valid, depth, 10.0 * self.max_distance).astype(
             np.float32)
         kernel = np.ones((3, 3), np.uint8)
         edges = cv2.dilate(filled, kernel) - cv2.erode(filled, kernel)
-        mask = ((self.mask(rgb) > 0) & valid & (edges < DEPTH_EDGE)).astype(
-            np.uint8)
+        colour = self.mask(rgb) > 0
+        mask = (colour & valid & (edges < DEPTH_EDGE)).astype(np.uint8)
         count, labels, stats, _ = cv2.connectedComponentsWithStats(
             mask, connectivity=4)
         centres = []
         for label in range(1, count):
             if stats[label, cv2.CC_STAT_AREA] < MIN_FIT_POINTS:
                 continue
-            v, u = np.nonzero(labels == label)
+            blob = (labels == label).astype(np.uint8)
+            v, u = np.nonzero(blob)
             z = depth[v, u].astype(float)
             points = np.column_stack(
                 ((u - cx) * z / fx, (v - cy) * z / fy, z))
             centre = fit_sphere(points, self.radius)
             if centre is not None:
-                centres.append(centre)
+                left, top, width, height = stats[label, :4]
+                g = OUTLINE_GROWTH
+                window = (slice(max(top - g, 0), top + height + g),
+                          slice(max(left - g, 0), left + width + g))
+                grown = cv2.dilate(blob[window], kernel, iterations=g) & \
+                    colour[window]
+                gv, gu = np.nonzero(grown)
+                gv, gu = gv + window[0].start, gu + window[1].start
+                gz = depth[gv, gu].astype(float)
+                near = np.linalg.norm(np.column_stack(
+                    ((gu - cx) * gz / fx, (gv - cy) * gz / fy, gz)) - centre,
+                    axis=1) <= OUTLINE_REACH * self.radius
+                centres.append((centre, outline_radius(
+                    gu[near], gv[near], centre, fx, fy, cx, cy)))
         return centres
 
 
@@ -181,10 +230,11 @@ class AppleMap:
         self.merge_distance = merge_distance
         self.sums = []
         self.counts = []
+        self.radii = []
 
-    def add(self, position):
-        """Adds a sighting to the nearest apple within merge_distance, or as a
-        new apple."""
+    def add(self, position, radius=None):
+        """Adds a sighting, with the radius estimated in it if any, to the
+        nearest apple within merge_distance, or as a new apple."""
         position = np.asarray(position, dtype=float)
         if self.counts:
             means = self.positions()
@@ -193,9 +243,12 @@ class AppleMap:
             if distances[nearest] <= self.merge_distance:
                 self.sums[nearest] = self.sums[nearest] + position
                 self.counts[nearest] += 1
+                if radius is not None:
+                    self.radii[nearest].append(radius)
                 return
         self.sums.append(position)
         self.counts.append(1)
+        self.radii.append([] if radius is None else [radius])
 
     def positions(self, min_sightings=1):
         """Returns the averaged positions of the apples seen often enough."""
@@ -203,9 +256,20 @@ class AppleMap:
                          for total, count in zip(self.sums, self.counts)
                          if count >= min_sightings]).reshape(-1, 3)
 
+    def spheres(self, min_sightings=1):
+        """Returns the averaged position, the median of the estimated radii
+        (NaN if none) and the number of sightings of each apple seen often
+        enough."""
+        return [(total / count,
+                 float(np.median(radii)) if radii else float('nan'), count)
+                for total, count, radii in zip(self.sums, self.counts,
+                                               self.radii)
+                if count >= min_sightings]
+
     def clear(self):
         self.sums = []
         self.counts = []
+        self.radii = []
 
 
 class AppleTrackerNode:
@@ -228,6 +292,8 @@ class AppleTrackerNode:
         self.tf_listener = tf2_ros.TransformListener(self.tf_buffer)
         self.apples_pub = rospy.Publisher(
             'apple_tracker/apples', PoseArray, queue_size=1, latch=True)
+        self.apple_map_pub = rospy.Publisher(
+            'apple_tracker/apple_map', AppleArray, queue_size=1, latch=True)
         rospy.Subscriber('apple_tracker/target', PointStamped,
                          self.handle_target, queue_size=1)
         rospy.Service('apple_tracker/clear_map', Empty, self.handle_clear)
@@ -270,30 +336,35 @@ class AppleTrackerNode:
         return np.array([point.x, point.y, point.z])
 
     def publish_map(self):
-        positions = self.map.positions(self.min_sightings)
         msg = PoseArray()
         msg.header.stamp = rospy.Time.now()
         msg.header.frame_id = self.map_frame
-        for position in positions:
+        spheres = AppleArray(header=msg.header)
+        for position, radius, sightings in self.map.spheres(
+                self.min_sightings):
             pose = Pose()
             pose.position.x, pose.position.y, pose.position.z = position
             pose.orientation.w = 1.0
             msg.poses.append(pose)
+            spheres.apples.append(
+                Apple(pose=pose, radius=radius, sightings=sightings))
         self.apples_pub.publish(msg)
+        self.apple_map_pub.publish(spheres)
 
-    def add_to_map(self, centres, header):
-        """Adds the centres, in the optical frame, to the map."""
+    def add_to_map(self, spheres, header):
+        """Adds the spheres (centre in the optical frame, radius) to the
+        map."""
         point = PointStamped()
         point.header = header
         added = False
-        for centre in centres:
+        for centre, radius in spheres:
             if np.linalg.norm(centre) > self.map_max_distance:
                 continue
             point.point.x, point.point.y, point.point.z = centre
             position = self.transform(point, self.map_frame)
             if position is None:
                 return
-            self.map.add(position)
+            self.map.add(position, radius)
             added = True
         if added:
             self.publish_map()
@@ -301,10 +372,10 @@ class AppleTrackerNode:
     def handle_images(self, rgb_msg, depth_msg, info):
         rgb = self.bridge.imgmsg_to_cv2(rgb_msg, desired_encoding='rgb8')
         depth = self.bridge.imgmsg_to_cv2(depth_msg, desired_encoding='32FC1')
-        centres = self.detector.detect(
+        spheres = self.detector.detect_spheres(
             rgb, depth, info.K[0], info.K[4], info.K[2], info.K[5])
-        self.add_to_map(centres, rgb_msg.header)
-        centres = [c for c in centres
+        self.add_to_map(spheres, rgb_msg.header)
+        centres = [c for c, _ in spheres
                    if np.linalg.norm(c) <= self.max_distance]
         expected = None
         target = self.target

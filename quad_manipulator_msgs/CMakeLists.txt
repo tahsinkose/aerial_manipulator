@@ -21,6 +21,8 @@ add_message_files(
     FakeGraspingEvent.msg
     Detection.msg
     Detections.msg
+    Apple.msg
+    AppleArray.msg
 )
 
 
