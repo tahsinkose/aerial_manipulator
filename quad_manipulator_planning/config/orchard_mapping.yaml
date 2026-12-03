@@ -1,0 +1,46 @@
+# Mapping the apples of the tree columns at x = 7 and x = 11 in apple_garden_ordered.world with the team of
+# team_harvest.launch. Each robot orbits a tree of the x = 11 column and then one of the x = 7 column, in another row,
+# so the tours cross. Positions are in the earth frame.
+robots: [uav1, uav2, uav3, uav4]
+# Where the robots may fly, between the tree columns at x = 3 and beyond x = 11. The trees are taller than the top, so
+# robots go around them.
+lower: [4.8, -8.5, 0.8]
+upper: [15.0, 9.5, 2.2]
+# Tree trunks in and next to that space.
+trees: [3.0, -6.0, 3.0, -2.0, 3.0, 2.0, 3.0, 6.0, 7.0, -6.0, 7.0, -2.0, 7.0, 2.0, 7.0, 6.0, 11.0, -6.0, 11.0, -2.0, 11.0, 2.0,
+        11.0, 6.0]
+# The canopies reach up to 0.46 m from the trunks. The margins also cover robots straying from their paths, by up to
+# about 0.2 m when following one, a little less than for the harvest so that the orbits and their portals fit between
+# the trees and the other robots.
+tree_radius: 0.6
+# Rotor tips are 0.44 m from the centre of the robot.
+robot_radius: 0.5
+# Between the paths of two robots. Rotor tips touch when the robots' centres are 0.88 m apart, so this only covers both
+# robots straying from their paths by 0.06 m at the same place and time, less than the 0.2 m they can stray. It is
+# smaller than for the harvest, so that robots can pass each other in the lanes between the trees, and it relies on
+# robots seldom being at the closest points of their paths together.
+separation: 1.0
+ground_z: -0.24
+seed: 1
+max_iterations: 1000
+# The orbit around each tree, counterclockwise: a full one and on to the side facing the next tree. Rotor tips keep
+# 0.2 m from the canopies. Legs start and end at the portals, just outside the margin around the trees, on the side
+# facing where the robot comes from or goes to.
+orbit_radius: 1.1
+orbit_height: 0.8
+portal_distance: 1.25
+portal_height: 1.0
+# Each robot takes off below its start, 1.5 m above where it took off, visits the trees of its tour (x, y of each
+# trunk) in order and returns to its start to land.
+uav1:
+  start: [9.0, -4.0, 1.55]
+  tour: [11.0, -6.0, 7.0, 6.0]
+uav2:
+  start: [9.0, 0.0, 1.55]
+  tour: [11.0, -2.0, 7.0, 2.0]
+uav3:
+  start: [9.0, 4.0, 1.55]
+  tour: [11.0, 2.0, 7.0, -6.0]
+uav4:
+  start: [9.0, 8.0, 1.55]
+  tour: [11.0, 6.0, 7.0, -2.0]
