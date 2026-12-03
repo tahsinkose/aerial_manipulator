@@ -1032,7 +1032,7 @@ bool QuadManipulator::pick(const geometry_msgs::PoseStamped &base_pose, const ge
   return true;
 }
 
-bool QuadManipulator::dispose() {
+bool QuadManipulator::dispose(const std::optional<Eigen::Vector2d> &basket) {
   // Specify 10 seconds of settling time.
   if (!takeoff(0.8, 10.0)) {
     ROS_ERROR("Failed to takeoff as a pre-dispose action!");
@@ -1044,7 +1044,33 @@ bool QuadManipulator::dispose() {
   reverse_a_bit.pose.position.z = 0.3;
   reverse_a_bit.pose.orientation.w = 1.0;
   // Resolve this once, since the target is relative to the moving robot.
-  const auto map_T_reverse = target_in_map(reverse_a_bit);
+  auto map_T_reverse = target_in_map(reverse_a_bit);
+  if (map_T_reverse && basket) {
+    // Keep the height and heading, but move so that the fruit, held at the grab point, is released above the basket.
+    geometry_msgs::PointStamped basket_point;
+    basket_point.header.frame_id = "earth";
+    basket_point.point.x = basket->x();
+    basket_point.point.y = basket->y();
+    geometry_msgs::PoseStamped basket_pose;
+    basket_pose.header = basket_point.header;
+    basket_pose.pose.position = basket_point.point;
+    basket_pose.pose.orientation.w = 1.0;
+    const auto map_T_basket = target_in_map(basket_pose);
+    if (!map_T_basket) {
+      ROS_ERROR("Cannot find the basket in the map frame!");
+      return false;
+    }
+    const Eigen::VectorXd dispose_joints =
+        Eigen::Map<const Eigen::VectorXd>(kArmDisposeFromAir.data(), kArmDisposeFromAir.size());
+    const Eigen::Vector3d release = arm_servo_->grab_point(dispose_joints);
+    Eigen::Quaterniond orientation;
+    tf::quaternionMsgToEigen(map_T_reverse->pose.orientation, orientation);
+    const Eigen::Vector3d release_in_map = orientation * release;
+    map_T_reverse->pose.position.x = map_T_basket->pose.position.x - release_in_map.x();
+    map_T_reverse->pose.position.y = map_T_basket->pose.position.y - release_in_map.y();
+    ROS_INFO("Releasing %.3f m in front of the base, above the basket at (%.3f, %.3f)", release.x(), basket->x(),
+             basket->y());
+  }
   if (!map_T_reverse || !move_base(*map_T_reverse, 0.065)) {
     ROS_ERROR("Failed to go to home as a pre-dispose action!");
     return false;

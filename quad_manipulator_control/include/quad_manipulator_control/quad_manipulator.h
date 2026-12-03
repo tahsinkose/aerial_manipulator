@@ -155,14 +155,16 @@ class QuadManipulator {
 
   /**
    * @brief Initiates dispose sequence:
-   *  1. Lowers the base to ground.
+   *  1. Moves the base to 0.8 m and then backs away and up a bit, or, if @p basket is given, moves the base so that
+   *     the fruit is released above it.
    *  2. Moves the manipulator to dispose configuration.
    *  3. Opens gripper to release fruit.
    *  4. Closes gripper
    *  5. Moves the manipulator to 0-configuration.
+   * @param basket Optional position of the basket in the earth frame (x, y).
    * @returns True if all steps succeed, false otherwise.
    */
-  bool dispose();
+  bool dispose(const std::optional<Eigen::Vector2d> &basket = std::nullopt);
 
   /**
    * @brief Climbs to @p altitude where it is, flies to where the robot took off from at that altitude, lands and
