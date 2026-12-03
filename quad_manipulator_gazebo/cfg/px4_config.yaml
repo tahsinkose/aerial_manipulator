@@ -1,4 +1,8 @@
 mavros:
+  # Present mavros as a ground station, so that PX4 has a data link without one. Otherwise PX4 sees the data link as
+  # lost and holds its position (NAV_DLL_ACT) as soon as it leaves offboard mode, such as for an orbit.
+  conn:
+    heartbeat_mav_type: GCS
   local_position:
     frame_id: $(arg tf_prefix)/map
     tf:
