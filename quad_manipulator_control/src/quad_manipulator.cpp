@@ -468,7 +468,7 @@ bool QuadManipulator::move_manip(const KDL::JntArray &desired) {
 }
 
 bool QuadManipulator::inspect_around(const geometry_msgs::PoseStamped &pose, double orbit_radius,
-                                   double velocity_during_orbit) {
+                                     double velocity_during_orbit, double sweep) {
   if (is_landed()) {
     ROS_WARN("Robot seems to be landed on ground. Need to takeoff first..");
     bool took_off = takeoff();
@@ -489,7 +489,7 @@ bool QuadManipulator::inspect_around(const geometry_msgs::PoseStamped &pose, dou
   if (!map_T_target) {
     return false;
   }
-  orbit_srv.request.param4 = 3 * M_PI_2;
+  orbit_srv.request.param4 = sweep;
   ROS_INFO("Center: %s for orbit", ToString(*map_T_target).c_str());
   const auto map_T_target_in_ned = px4_ned_T_map(*map_T_target);
   ROS_INFO("Center: %s for orbit", ToString(map_T_target_in_ned).c_str());
@@ -497,8 +497,12 @@ bool QuadManipulator::inspect_around(const geometry_msgs::PoseStamped &pose, dou
   orbit_srv.request.param6 = map_T_target_in_ned.pose.position.y;
   orbit_srv.request.param7 = map_T_target_in_ned.pose.position.z;
 
+  // Forget the state of an earlier orbit.
+  ros::spinOnce();
+  orbit_state_ = std::nullopt;
   bool sent = command_client_.call(orbit_srv);
   if (!(sent && orbit_srv.response.success)) {
+    ROS_ERROR("PX4 did not accept the orbit!");
     return false;
   }
 
@@ -536,8 +540,12 @@ bool QuadManipulator::inspect_around(const geometry_msgs::PoseStamped &pose, dou
     ROS_INFO("Base has stabilized!");
   }
   orbit_state_ = std::nullopt;
-  // Transition back to auto loiter mode.
-  return wait_for_mode(kAutoLoiterMode);
+  // Hold where the orbit ended while switching back to offboard mode. Without a pose to hold, the mode switch would
+  // send the robot to the origin of its map.
+  if (!hold_still()) {
+    return false;
+  }
+  return wait_for_mode(kOffboardMode);
 }
 
 std::optional<geometry_msgs::PoseStamped> QuadManipulator::target_in_map(
