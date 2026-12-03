@@ -33,7 +33,7 @@ add_compile_options(
 )
 
 # The planners don't depend on ROS.
-add_library(${PROJECT_NAME} src/geometry.cpp src/orchard_world.cpp src/birrt_star.cpp src/sbirrt_star.cpp)
+add_library(${PROJECT_NAME} src/geometry.cpp src/orchard_world.cpp src/birrt_star.cpp src/sbirrt_star.cpp src/tour.cpp)
 
 add_executable(team_planner src/team_planner_node.cpp)
 target_link_libraries(team_planner ${PROJECT_NAME} ${catkin_LIBRARIES})
@@ -41,6 +41,8 @@ target_link_libraries(team_planner ${PROJECT_NAME} ${catkin_LIBRARIES})
 if(CATKIN_ENABLE_TESTING)
   catkin_add_gtest(test_planning test/test_planning.cpp)
   target_link_libraries(test_planning ${PROJECT_NAME})
+  catkin_add_gtest(test_tour test/test_tour.cpp)
+  target_link_libraries(test_tour ${PROJECT_NAME})
 endif()
 
 install(
