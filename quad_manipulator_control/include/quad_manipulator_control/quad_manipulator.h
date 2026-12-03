@@ -1,6 +1,7 @@
 #pragma once
 #include <stdint.h>
 #include <atomic>
+#include <cmath>
 #include <deque>
 #include <mutex>
 #include <optional>
@@ -205,14 +206,17 @@ class QuadManipulator {
                      const ros::Duration &timeout = ros::Duration(15));
 
   /**
-   * @brief Orbits around the setpoint @p pose.
-   * @param pose Pose in any frame convertible to vehicle's map frame.
-   * @param orbit_radius Radius of the orbit.
+   * @brief Orbits around the setpoint @p pose with PX4's inspection orbit, facing its centre, then holds the pose where
+   * the orbit ends in offboard mode.
+   * @param pose Centre of the orbit, at the height to fly, in any frame convertible to vehicle's map frame.
+   * @param orbit_radius Radius of the orbit, at least 1 m. It flies clockwise seen from above if positive and
+   * counterclockwise if negative. The robot joins the circle at its point closest to the robot.
    * @param velocity_during_orbit Velocity during the orbit.
-   * @return True if it was possible to start orbitting.
+   * @param sweep Angle to fly around the centre, in radians.
+   * @return True if the robot flew the orbit and holds its pose in offboard mode.
    */
   bool inspect_around(const geometry_msgs::PoseStamped &pose, double orbit_radius = 2.0,
-                    double velocity_during_orbit = 0.5);
+                      double velocity_during_orbit = 0.5, double sweep = 3 * M_PI_2);
   /**
    * @brief Moves the robot to 'Home' location.
    * @returns True if the robot went to 'Home', false otherwise.
