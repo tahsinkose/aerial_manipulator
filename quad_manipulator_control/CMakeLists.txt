@@ -14,6 +14,7 @@ find_package(catkin REQUIRED COMPONENTS
   trajectory_msgs
   eigen_conversions
   quad_manipulator_msgs
+  quad_manipulator_planning
   kdl_parser
   std_srvs
 )
@@ -44,6 +45,9 @@ target_link_libraries(simple_fly_test quad_manipulator)
 
 add_executable(harvest src/harvest_node.cpp)
 target_link_libraries(harvest quad_manipulator)
+
+add_executable(apple_mapper src/apple_mapper_node.cpp)
+target_link_libraries(apple_mapper quad_manipulator)
 
 
 
