@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tracks one apple with the drone's RGB-D camera.
+"""Tracks one apple with the drone's RGB-D camera, and maps the apples it sees.
 
 Run this in the namespace of a drone. It publishes the centre of the apple on
 apple_tracker/position (geometry_msgs/PointStamped), in the optical frame of
@@ -10,12 +10,21 @@ It only publishes when it sees the apple, so users must treat an old stamp as a
 lost apple. It keeps following the same apple, and only picks another one after
 it hasn't seen it for lost_timeout seconds.
 
-It starts with the apple closest to the camera. If the private parameters
-expected_x, expected_y and expected_z give where the apple to follow is, in
-expected_frame (earth by default), it starts with the apple nearest that
-position instead, if one is within max_start_distance of it. That picks the
-right apple out of a bunch.
+It starts with the apple closest to the camera. A point on apple_tracker/target
+(geometry_msgs/PointStamped) makes it start with the apple nearest that point
+instead, if one is within max_start_distance of it, and with none otherwise.
+That picks the right apple out of a bunch. It applies to the next apple it
+starts with, so it also drops the apple it follows.
+
+Every apple it sees up to map_max_distance away is also added to a map in
+map_frame (earth by default). Sightings of the same apple are averaged, and
+apples seen in at least min_sightings images are published on
+apple_tracker/apples (geometry_msgs/PoseArray, latched) after each image
+that adds to the map. The service apple_tracker/clear_map (std_srvs/Empty)
+empties it.
 """
+import copy
+
 import cv2
 import message_filters
 import numpy as np
@@ -23,8 +32,9 @@ import rospy
 import tf2_geometry_msgs  # noqa: F401, registers PointStamped with tf2.
 import tf2_ros
 from cv_bridge import CvBridge
-from geometry_msgs.msg import PointStamped
+from geometry_msgs.msg import Pose, PoseArray, PointStamped
 from sensor_msgs.msg import CameraInfo, Image
+from std_srvs.srv import Empty, EmptyResponse
 
 MAX_FIT_POINTS = 600
 MIN_FIT_POINTS = 60
@@ -164,27 +174,63 @@ class AppleTracker:
         return best
 
 
+class AppleMap:
+    """Averages sightings of apples, in a fixed frame, into one entry each."""
+
+    def __init__(self, merge_distance=0.05):
+        self.merge_distance = merge_distance
+        self.sums = []
+        self.counts = []
+
+    def add(self, position):
+        """Adds a sighting to the nearest apple within merge_distance, or as a
+        new apple."""
+        position = np.asarray(position, dtype=float)
+        if self.counts:
+            means = self.positions()
+            distances = np.linalg.norm(means - position, axis=1)
+            nearest = int(np.argmin(distances))
+            if distances[nearest] <= self.merge_distance:
+                self.sums[nearest] = self.sums[nearest] + position
+                self.counts[nearest] += 1
+                return
+        self.sums.append(position)
+        self.counts.append(1)
+
+    def positions(self, min_sightings=1):
+        """Returns the averaged positions of the apples seen often enough."""
+        return np.array([total / count
+                         for total, count in zip(self.sums, self.counts)
+                         if count >= min_sightings]).reshape(-1, 3)
+
+    def clear(self):
+        self.sums = []
+        self.counts = []
+
+
 class AppleTrackerNode:
     def __init__(self):
         self.bridge = CvBridge()
+        self.max_distance = rospy.get_param('~max_distance', 1.0)
+        self.map_max_distance = rospy.get_param('~map_max_distance', 1.5)
         self.detector = AppleDetector(
             radius=rospy.get_param('~apple_radius', 0.03),
-            max_distance=rospy.get_param('~max_distance', 1.0))
+            max_distance=max(self.max_distance, self.map_max_distance))
         self.tracker = AppleTracker(
             max_jump=rospy.get_param('~max_jump', 0.05),
             lost_timeout=rospy.get_param('~lost_timeout', 1.0))
-        self.expected = None
-        if rospy.has_param('~expected_x'):
-            self.expected = PointStamped()
-            self.expected.header.frame_id = rospy.get_param(
-                '~expected_frame', 'earth')
-            self.expected.point.x = rospy.get_param('~expected_x')
-            self.expected.point.y = rospy.get_param('~expected_y')
-            self.expected.point.z = rospy.get_param('~expected_z')
-            self.max_start_distance = rospy.get_param(
-                '~max_start_distance', 0.1)
-            self.tf_buffer = tf2_ros.Buffer()
-            self.tf_listener = tf2_ros.TransformListener(self.tf_buffer)
+        self.max_start_distance = rospy.get_param('~max_start_distance', 0.1)
+        self.map_frame = rospy.get_param('~map_frame', 'earth')
+        self.min_sightings = rospy.get_param('~min_sightings', 5)
+        self.map = AppleMap(rospy.get_param('~merge_distance', 0.05))
+        self.target = None
+        self.tf_buffer = tf2_ros.Buffer()
+        self.tf_listener = tf2_ros.TransformListener(self.tf_buffer)
+        self.apples_pub = rospy.Publisher(
+            'apple_tracker/apples', PoseArray, queue_size=1, latch=True)
+        rospy.Subscriber('apple_tracker/target', PointStamped,
+                         self.handle_target, queue_size=1)
+        rospy.Service('apple_tracker/clear_map', Empty, self.handle_clear)
         self.pub = rospy.Publisher(
             'apple_tracker/position', PointStamped, queue_size=1)
         subs = [
@@ -200,26 +246,82 @@ class AppleTrackerNode:
             subs, queue_size=5, slop=0.01)
         self.sync.registerCallback(self.handle_images)
 
+    def handle_target(self, msg):
+        self.target = msg
+        self.tracker.position = None
+        self.tracker.stamp = None
+
+    def handle_clear(self, _):
+        self.map.clear()
+        self.publish_map()
+        return EmptyResponse()
+
+    def transform(self, point, frame):
+        """Returns point (PointStamped) in frame as an array, or None."""
+        try:
+            point = self.tf_buffer.transform(
+                point, frame, rospy.Duration(0.1)).point
+        except (tf2_ros.LookupException, tf2_ros.ConnectivityException,
+                tf2_ros.ExtrapolationException) as error:
+            rospy.logwarn_throttle(
+                5.0, 'Cannot transform from %s to %s: %s',
+                point.header.frame_id, frame, error)
+            return None
+        return np.array([point.x, point.y, point.z])
+
+    def publish_map(self):
+        positions = self.map.positions(self.min_sightings)
+        msg = PoseArray()
+        msg.header.stamp = rospy.Time.now()
+        msg.header.frame_id = self.map_frame
+        for position in positions:
+            pose = Pose()
+            pose.position.x, pose.position.y, pose.position.z = position
+            pose.orientation.w = 1.0
+            msg.poses.append(pose)
+        self.apples_pub.publish(msg)
+
+    def add_to_map(self, centres, header):
+        """Adds the centres, in the optical frame, to the map."""
+        point = PointStamped()
+        point.header = header
+        added = False
+        for centre in centres:
+            if np.linalg.norm(centre) > self.map_max_distance:
+                continue
+            point.point.x, point.point.y, point.point.z = centre
+            position = self.transform(point, self.map_frame)
+            if position is None:
+                return
+            self.map.add(position)
+            added = True
+        if added:
+            self.publish_map()
+
     def handle_images(self, rgb_msg, depth_msg, info):
         rgb = self.bridge.imgmsg_to_cv2(rgb_msg, desired_encoding='rgb8')
         depth = self.bridge.imgmsg_to_cv2(depth_msg, desired_encoding='32FC1')
         centres = self.detector.detect(
             rgb, depth, info.K[0], info.K[4], info.K[2], info.K[5])
+        self.add_to_map(centres, rgb_msg.header)
+        centres = [c for c in centres
+                   if np.linalg.norm(c) <= self.max_distance]
         expected = None
-        if self.expected is not None and self.tracker.position is None:
-            try:
-                point = self.tf_buffer.transform(
-                    self.expected, rgb_msg.header.frame_id,
-                    rospy.Duration(0.1)).point
-            except (tf2_ros.LookupException, tf2_ros.ConnectivityException,
-                    tf2_ros.ExtrapolationException) as error:
-                rospy.logwarn_throttle(
-                    5.0, 'No expected apple position yet: %s', error)
+        target = self.target
+        # Look the target up even while following an apple, since the tracker
+        # starts again with the apple nearest it once it loses that apple.
+        if target is not None:
+            # The target stays where it is in its frame, so look it up in the
+            # camera's frame at the time of the image.
+            target = PointStamped(header=copy.copy(target.header),
+                                  point=target.point)
+            target.header.stamp = rgb_msg.header.stamp
+            expected = self.transform(target, rgb_msg.header.frame_id)
+            if expected is None:
                 return
-            expected = np.array([point.x, point.y, point.z])
         position = self.tracker.update(
             centres, rgb_msg.header.stamp.to_sec(), expected,
-            getattr(self, 'max_start_distance', 0.1))
+            self.max_start_distance)
         if position is None:
             return
         msg = PointStamped()
